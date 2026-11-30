@@ -220,7 +220,7 @@ const BookingCard = ({ booking, timeInfo, utcTimeInfo, userTimezone }) => {
           <p className="mt-0.5 text-center text-[12px] text-[#AAAAAA]">{displayPerson.roleLabel}</p>
           {booking.isMegaSession && (
             <p className="mt-1 max-w-full truncate px-1 text-center text-[10px] font-medium text-violet-600">
-              Mega · {booking.participants?.length || 0}/{booking.maxParticipants}
+              Power · {booking.participants?.length || 0}/{booking.maxParticipants}
             </p>
           )}
           {booking.parentMegaSession && booking.title && (

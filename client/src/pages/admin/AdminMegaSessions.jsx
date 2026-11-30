@@ -142,7 +142,7 @@ const AdminMegaSessions = () => {
       };
 
       await megaSessionService.createMegaSession(sessionData);
-      toast.success('Mega session submitted — awaiting mentor approval');
+      toast.success('Power session submitted — awaiting mentor approval');
       
       // Reset form
       setSelectedMentor(null);
@@ -159,7 +159,7 @@ const AdminMegaSessions = () => {
       });
       
     } catch (error) {
-      toast.error(error.message || 'Failed to create mega session');
+      toast.error(error.message || 'Failed to create power session');
     } finally {
       setLoading(false);
     }
@@ -168,14 +168,14 @@ const AdminMegaSessions = () => {
   return (
     <MainLayout>
       <Seo
-        title="Admin Mega Sessions | Mentorick"
-        description="Admin tools for creating mega mentorship sessions."
+        title="Admin Power Sessions | Mentorick"
+        description="Admin tools for creating power mentorship sessions."
         canonical="/admin/mega-sessions"
         noindex
       />
       <div className="max-w-6xl mx-auto p-6">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Create Mega Session</h1>
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">Create Power Session</h1>
           <p className="text-gray-600">Select a mentor, choose availability, and create a group session.</p>
         </div>
 
@@ -329,7 +329,7 @@ const AdminMegaSessions = () => {
         {step === 5 && selectedDuration && (
           <div>
             <div className="flex items-center justify-between mb-6">
-              <h2 className="text-xl font-semibold">Step 5: Create Mega Session</h2>
+              <h2 className="text-xl font-semibold">Step 5: Create Power Session</h2>
               <Button variant="outline" onClick={() => setStep(4)}>
                 Back to Duration
               </Button>
@@ -418,7 +418,7 @@ const AdminMegaSessions = () => {
                         <span className="font-medium text-gray-700">
                           {mentorOneOnOnePrice} {sessionForm.currency}
                         </span>
-                        {' '}(reference only — mega seat price is independent)
+                        {' '}(reference only — power seat price is independent)
                       </p>
                     )}
                   </div>
@@ -428,7 +428,7 @@ const AdminMegaSessions = () => {
                     className="w-full"
                     disabled={loading}
                   >
-                    {loading ? 'Creating...' : 'Create Mega Session'}
+                    {loading ? 'Creating...' : 'Create Power Session'}
                   </Button>
                 </form>
               </Card>

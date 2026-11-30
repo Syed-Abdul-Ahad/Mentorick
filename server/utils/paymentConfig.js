@@ -49,6 +49,7 @@ const getBankDetails = () => ({
   proofMinutes: getPaymentProofMinutes(),
   minLeadHours: getBookingMinLeadHours(),
   platformFeeRate: getPlatformFeeRate(),
+  whatsappSupportNumber: getWhatsAppSupportNumber(),
 });
 
 const getWhatsAppSupportNumber = () => {

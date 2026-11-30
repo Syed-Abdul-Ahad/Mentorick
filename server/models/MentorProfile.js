@@ -79,6 +79,21 @@ const MentorProfileSchema = new mongoose.Schema({
     instagram: { type: String }
   },
 
+  /** Mentor payout bank details (private — strip from public profile responses) */
+  bankDetails: {
+    accountTitle: { type: String, default: '' },
+    bankName: { type: String, default: '' },
+    accountNumber: { type: String, default: '' },
+    iban: { type: String, default: '' },
+    branch: { type: String, default: '' },
+  },
+
+  /** Private WhatsApp for Mentorick support (payout SS / ops) — not on public profile */
+  whatsappNumber: {
+    type: String,
+    default: '',
+  },
+
   timezone: {
     type: String,
     required: true,

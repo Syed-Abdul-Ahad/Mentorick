@@ -44,7 +44,7 @@ const MegaSessionJoinConfirmModal = ({
             Reserve your seat
           </p>
           <h2 id="mega-join-confirm-title" className="text-xl font-bold text-gray-900 pr-8">
-            Join this mega session?
+            Join this power session?
           </h2>
           <p className="text-sm text-gray-600 mt-2">
             <span className="font-medium text-gray-800">{session.title}</span>

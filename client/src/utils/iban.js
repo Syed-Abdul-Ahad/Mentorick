@@ -1,0 +1,61 @@
+/**
+ * Normalize IBAN: strip spaces, uppercase.
+ */
+export function normalizeIban(value) {
+  return String(value || '')
+    .replace(/\s+/g, '')
+    .toUpperCase();
+}
+
+/**
+ * ISO 13616 IBAN check (structure + MOD-97).
+ * @returns {{ valid: boolean, normalized: string, reason?: string }}
+ */
+export function validateIban(value) {
+  const normalized = normalizeIban(value);
+
+  if (!normalized) {
+    return { valid: false, normalized, reason: 'IBAN is mandatory' };
+  }
+
+  if (normalized.length < 15 || normalized.length > 34) {
+    return {
+      valid: false,
+      normalized,
+      reason: 'Invalid IBAN number',
+    };
+  }
+
+  if (!/^[A-Z]{2}\d{2}[A-Z0-9]+$/.test(normalized)) {
+    return {
+      valid: false,
+      normalized,
+      reason: 'Invalid IBAN number',
+    };
+  }
+
+  const rearranged = normalized.slice(4) + normalized.slice(0, 4);
+  let expanded = '';
+  for (const ch of rearranged) {
+    if (ch >= 'A' && ch <= 'Z') {
+      expanded += String(ch.charCodeAt(0) - 55);
+    } else {
+      expanded += ch;
+    }
+  }
+
+  let remainder = 0;
+  for (const digit of expanded) {
+    remainder = (remainder * 10 + Number(digit)) % 97;
+  }
+
+  if (remainder !== 1) {
+    return {
+      valid: false,
+      normalized,
+      reason: 'Invalid IBAN number',
+    };
+  }
+
+  return { valid: true, normalized };
+}

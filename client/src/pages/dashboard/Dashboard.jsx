@@ -101,7 +101,7 @@ const getRoleStats = (analytics, role) => {
     return [
       { label: 'Total bookings', value: ps.totalBookings ?? 0 },
       { label: 'Active mentors', value: ps.totalMentors ?? 0 },
-      { label: 'Mega sessions', value: ps.totalMegaSessions ?? 0 },
+      { label: 'Power sessions', value: ps.totalMegaSessions ?? 0 },
       { label: 'Pending bookings', value: ps.pendingBookings ?? 0 },
     ];
   }
@@ -146,7 +146,7 @@ const getWelcomeCopy = (role, firstName) => {
 const getQuickActions = (role, navigate) => {
   if (role === 'admin') {
     return [
-      { label: 'Manage mega sessions', onClick: () => navigate('/admin/mega-sessions') },
+      { label: 'Manage power sessions', onClick: () => navigate('/admin/mega-sessions') },
       { label: 'View mentors', onClick: () => navigate('/mentors'), variant: 'secondary' },
     ];
   }
@@ -227,10 +227,10 @@ const Dashboard = () => {
     setActionId(sessionId);
     try {
       await megaSessionService.acceptMegaSession(sessionId);
-      toast.success('Mega session accepted and published');
+      toast.success('Power session accepted and published');
       await refreshDashboardData();
     } catch (error) {
-      toast.error(error.message || 'Failed to accept mega session');
+      toast.error(error.message || 'Failed to accept power session');
     } finally {
       setActionId(null);
     }
@@ -240,10 +240,10 @@ const Dashboard = () => {
     setActionId(sessionId);
     try {
       await megaSessionService.rejectMegaSession(sessionId);
-      toast.success('Mega session rejected');
+      toast.success('Power session rejected');
       await refreshDashboardData();
     } catch (error) {
-      toast.error(error.message || 'Failed to reject mega session');
+      toast.error(error.message || 'Failed to reject power session');
     } finally {
       setActionId(null);
     }
@@ -331,7 +331,7 @@ const Dashboard = () => {
             { id: 'overview', label: 'Overview' },
             { id: 'payments', label: 'Payments' },
             ...(user?.role === 'mentor'
-              ? [{ id: 'mega-sessions', label: 'Mega sessions', count: pendingMegaSessions.length }]
+              ? [{ id: 'mega-sessions', label: 'Power sessions', count: pendingMegaSessions.length }]
               : []),
           ].map((tab) => (
             <button
@@ -562,7 +562,7 @@ const Dashboard = () => {
                               <p className="text-xs text-gray-400 mt-0.5 truncate">{session.title}</p>
                             )}
                             {session.isMegaSession && (
-                              <p className="text-xs text-violet-600 mt-0.5">Mega session</p>
+                              <p className="text-xs text-violet-600 mt-0.5">Power session</p>
                             )}
                           </div>
                           <div className="text-right shrink-0">
@@ -594,7 +594,7 @@ const Dashboard = () => {
                 <h3 className="text-sm font-semibold text-gray-900 uppercase tracking-wider mb-4">Quick access</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                   {[
-                    { label: 'Mega sessions', desc: 'Create and manage group sessions', icon: HiOutlineSparkles, href: '/admin/mega-sessions' },
+                    { label: 'Power sessions', desc: 'Create and manage group sessions', icon: HiOutlineSparkles, href: '/admin/mega-sessions' },
                     { label: 'Featured mentors', desc: 'Curate homepage featured list', icon: HiOutlineAcademicCap, href: '/admin/featured-mentors' },
                     { label: 'Browse mentors', desc: 'View all mentor profiles', icon: HiOutlineAcademicCap, href: '/mentors' },
                     { label: 'All bookings', desc: 'Review platform bookings', icon: HiOutlineCalendarDays, href: '/my-bookings' },
@@ -625,7 +625,7 @@ const Dashboard = () => {
             <div className="rounded-2xl border border-gray-200/80 bg-white p-6 sm:p-8">
               <div className="flex items-center gap-3 mb-2">
                 <HiOutlineSparkles className="w-5 h-5 text-gray-400" />
-                <h2 className="text-lg font-bold text-gray-900 tracking-tight">Mega session requests</h2>
+                <h2 className="text-lg font-bold text-gray-900 tracking-tight">Power session requests</h2>
               </div>
               <p className="text-sm text-gray-500 max-w-2xl leading-relaxed">
                 Admin-assigned group sessions appear here for your review. Accept to publish them
@@ -647,7 +647,7 @@ const Dashboard = () => {
               <div className="rounded-2xl border border-gray-200/80 bg-white p-10 text-center">
                 <p className="text-sm font-medium text-gray-700">No pending requests</p>
                 <p className="text-sm text-gray-400 mt-1 max-w-sm mx-auto">
-                  When an admin schedules a mega session for you, it will show up here for approval.
+                  When an admin schedules a power session for you, it will show up here for approval.
                 </p>
               </div>
             ) : (
@@ -675,7 +675,7 @@ const Dashboard = () => {
                               <span className="text-xs font-medium text-amber-700">Awaiting approval</span>
                             </div>
                             <h3 className="text-base font-semibold text-gray-900">
-                              {session.title || 'Mega Session'}
+                              {session.title || 'Power Session'}
                             </h3>
                             <p className="text-sm text-gray-400 mt-0.5">Requested by {adminName}</p>
                           </div>

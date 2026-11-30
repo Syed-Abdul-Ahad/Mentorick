@@ -6,7 +6,7 @@ const SECTIONS = [
   { id: 3, title: 'Eligibility' },
   { id: 4, title: 'Nature of the Platform' },
   { id: 5, title: 'Accounts' },
-  { id: 6, title: 'Sessions and Grand Sessions' },
+  { id: 6, title: 'Sessions and Power Sessions' },
   { id: 7, title: 'Booking, Payment, and Escrow' },
   { id: 8, title: 'Fees and Payouts' },
   { id: 9, title: 'Cancellation, No-Show, and Rescheduling Policy' },
@@ -81,7 +81,7 @@ const Terms = () => (
         </h2>
         <div className="space-y-4 text-gray-700 leading-relaxed">
           <p>
-            <strong className="text-gray-950">{`“Mentor”`}</strong>{` means an individual invited by Mentorick to offer paid one-on-one Sessions and/or Grand Sessions on the Platform.`}
+            <strong className="text-gray-950">{`“Mentor”`}</strong>{` means an individual invited by Mentorick to offer paid one-on-one Sessions and/or Power Sessions on the Platform.`}
           </p>
           <p>
             <strong className="text-gray-950">{`“Mentee”`}</strong>{` means a User who books and pays for a Session with a Mentor.`}
@@ -90,10 +90,10 @@ const Terms = () => (
             <strong className="text-gray-950">{`“Session”`}</strong>{` means a one-on-one, live, video-based mentorship meeting booked by a Mentee with a Mentor for a fixed duration (20, 40, or 60 minutes) at an agreed time, conducted via a Third-Party Platform.`}
           </p>
           <p>
-            <strong className="text-gray-950">{`“Grand Session”`}</strong>{` means a one-to-many, live webinar-style session hosted by a single Mentor or multiple Mentors at a time and attended by multiple Mentees.`}
+            <strong className="text-gray-950">{`“Power Session”`}</strong>{` means a one-to-many, live webinar-style session hosted by a single Mentor or multiple Mentors at a time and attended by multiple Mentees.`}
           </p>
           <p>
-            <strong className="text-gray-950">{`“Third-Party Platform”`}</strong>{` means external video-conferencing tools (currently Zoom and/or Google Meet) used to conduct Sessions and Grand Sessions. Mentorick does not host video calls natively at this moment.`}
+            <strong className="text-gray-950">{`“Third-Party Platform”`}</strong>{` means external video-conferencing tools (currently Zoom and/or Google Meet) used to conduct Sessions and Power Sessions. Mentorick does not host video calls natively at this moment.`}
           </p>
           <p>
             <strong className="text-gray-950">{`“Escrow Account”`}</strong>{` means the account used to hold Mentee payments after booking and prior to release to the Mentor in accordance with Section 9.`}
@@ -132,10 +132,10 @@ const Terms = () => (
         </h2>
         <div className="space-y-4 text-gray-700 leading-relaxed">
           <p>
-            {`Mentorick is a venue and marketplace only. We connect Mentees with Mentors and facilitate scheduling, payment, and communication; we do not provide, and are not a party to, the mentorship, advice, or content delivered during any Session or Grand Session. Mentors are independent, accomplished individuals invited to the Platform based on their achievements and standing in their respective fields. Mentors are independent contractors and are not employees, agents, partners, or representatives of Mentorick.`}
+            {`Mentorick is a venue and marketplace only. We connect Mentees with Mentors and facilitate scheduling, payment, and communication; we do not provide, and are not a party to, the mentorship, advice, or content delivered during any Session or Power Session. Mentors are independent, accomplished individuals invited to the Platform based on their achievements and standing in their respective fields. Mentors are independent contractors and are not employees, agents, partners, or representatives of Mentorick.`}
           </p>
           <p>
-            {`Mentorick does not supervise, script, or control the substance of any Session or Grand Session. While Mentors are selected for their accomplishments and expertise, Mentorick does not guarantee any specific outcome, result, or suitability of a Mentor's guidance for a Mentee's particular circumstances, and no professional-client relationship of any kind is formed on or through the Platform. Any reliance a Mentee places on a Mentor's guidance is at the Mentee's own discretion and risk.`}
+            {`Mentorick does not supervise, script, or control the substance of any Session or Power Session. While Mentors are selected for their accomplishments and expertise, Mentorick does not guarantee any specific outcome, result, or suitability of a Mentor's guidance for a Mentee's particular circumstances, and no professional-client relationship of any kind is formed on or through the Platform. Any reliance a Mentee places on a Mentor's guidance is at the Mentee's own discretion and risk.`}
           </p>
         </div>
       </section>
@@ -157,7 +157,7 @@ const Terms = () => (
       <section id="section-6" className="scroll-mt-12 border-b border-gray-300 pb-8">
         <h2 className="text-xl font-bold text-gray-950 mb-4 flex items-start gap-3">
           <span className="text-primary-600 font-mono">6.</span>
-          <span>Sessions and Grand Sessions</span>
+          <span>Sessions and Power Sessions</span>
         </h2>
         <div className="space-y-6 text-gray-700 leading-relaxed">
           <div>
@@ -167,9 +167,9 @@ const Terms = () => (
             </p>
           </div>
           <div>
-            <h3 className="text-base font-semibold text-gray-900 mb-1">6.2 Grand Sessions</h3>
+            <h3 className="text-base font-semibold text-gray-900 mb-1">6.2 Power Sessions</h3>
             <p>
-              {`A Grand Session is a one-to-many webinar hosted by a single Mentor or multiple Mentors at a time, open to multiple Mentees who each purchase individual access. Grand Sessions are not private and are not one-on-one mentorship.`}
+              {`A Power Session is a one-to-many webinar hosted by a single Mentor or multiple Mentors at a time, open to multiple Mentees who each purchase individual access. Power Sessions are not private and are not one-on-one mentorship.`}
             </p>
           </div>
           <div>
@@ -181,10 +181,10 @@ const Terms = () => (
           <div>
             <h3 className="text-base font-semibold text-gray-900 mb-1">6.4 Video Requirement and Environment</h3>
             <p>
-              {`Mentors are expected to keep their video on for the duration of the Session or Grand Session, and both Mentors and Mentees are expected to attend from a quiet, distraction-free environment and to give the other party their full and professional attention for the duration of the booked time. These are expectations of conduct, not a guarantee or warranty by Mentorick.`}
+              {`Mentors are expected to keep their video on for the duration of the Session or Power Session, and both Mentors and Mentees are expected to attend from a quiet, distraction-free environment and to give the other party their full and professional attention for the duration of the booked time. These are expectations of conduct, not a guarantee or warranty by Mentorick.`}
             </p>
             <div className="bg-primary-50/40 border-l-2 border-primary-500 text-gray-700 p-4 rounded-r-lg my-4 text-sm">
-              {`Mentorick does not monitor Sessions in real time and is not responsible or liable for any User's failure to keep their video on, for microphone, camera, or connectivity problems, for inattentiveness, or for any other conduct during a Session or Grand Session. A User's recourse in respect of another User's conduct is limited to the reporting, refund, and account-suspension mechanisms set out in this Agreement; Mentorick shall have no further liability arising from any User's conduct or performance during a Session or Grand Session. Mentorick, at its discretion, may terminate a Session early and withhold any refund obligation where a User's conduct is abusive, disruptive, or in bad faith.`}
+              {`Mentorick does not monitor Sessions in real time and is not responsible or liable for any User's failure to keep their video on, for microphone, camera, or connectivity problems, for inattentiveness, or for any other conduct during a Session or Power Session. A User's recourse in respect of another User's conduct is limited to the reporting, refund, and account-suspension mechanisms set out in this Agreement; Mentorick shall have no further liability arising from any User's conduct or performance during a Session or Power Session. Mentorick, at its discretion, may terminate a Session early and withhold any refund obligation where a User's conduct is abusive, disruptive, or in bad faith.`}
             </div>
           </div>
         </div>
@@ -197,7 +197,7 @@ const Terms = () => (
         </h2>
         <div className="space-y-4 text-gray-700 leading-relaxed">
           <p>
-            {`Mentees pay the full listed price for a Session or Grand Session at the time of booking. Payments are held in an Escrow Account until the applicable release conditions in Section 9 are met. Mentorick is not a bank and does not offer interest, guaranteed custody, or deposit insurance on any funds held in escrow. Escrow is used solely to facilitate secure, fair transactions between Mentees and Mentors pending completion of a Session.`}
+            {`Mentees pay the full listed price for a Session or Power Session at the time of booking. Payments are held in an Escrow Account until the applicable release conditions in Section 9 are met. Mentorick is not a bank and does not offer interest, guaranteed custody, or deposit insurance on any funds held in escrow. Escrow is used solely to facilitate secure, fair transactions between Mentees and Mentors pending completion of a Session.`}
           </p>
           <p>
             {`Mentorick does not currently support pay-per-call top-ups or subscription memberships. Pricing for each listing is set solely by the Mentor; Mentorick does not control, endorse, or guarantee the fairness of any Mentor's pricing.`}
@@ -212,7 +212,7 @@ const Terms = () => (
         </h2>
         <div className="space-y-4 text-gray-700 leading-relaxed">
           <p>
-            {`The price a Mentee pays for a Session or Grand Session is the full and final price shown at booking, and no additional fee is charged to Mentees. The revenue share, payout schedule, and related payment terms between Mentorick and its Mentors are governed exclusively by the separate Mentorick Mentor Agreement, accepted by each Mentor during private onboarding, and are not otherwise set out in these Terms.`}
+            {`The price a Mentee pays for a Session or Power Session is the full and final price shown at booking, and no additional fee is charged to Mentees. The revenue share, payout schedule, and related payment terms between Mentorick and its Mentors are governed exclusively by the separate Mentorick Mentor Agreement, accepted by each Mentor during private onboarding, and are not otherwise set out in these Terms.`}
           </p>
         </div>
       </section>
@@ -257,24 +257,24 @@ const Terms = () => (
             </p>
           </div>
           <div>
-            <h3 className="text-base font-semibold text-gray-900 mb-1">9.6 Grand Sessions</h3>
+            <h3 className="text-base font-semibold text-gray-900 mb-1">9.6 Power Sessions</h3>
             <p>
               {`Refund or cancellation requests must be submitted at least forty-eight (48) hours before the scheduled start time.`}
             </p>
             <p className="mt-2">
-              {`No refunds are issued for no-shows, late arrival, or Mentee-side technical issues once a Grand Session has occurred.`}
+              {`No refunds are issued for no-shows, late arrival, or Mentee-side technical issues once a Power Session has occurred.`}
             </p>
             <p className="mt-2">
-              {`Recording access (where offered) is provided only to Mentees who purchased access to that specific Grand Session, and is not affected by attendance.`}
+              {`Recording access (where offered) is provided only to Mentees who purchased access to that specific Power Session, and is not affected by attendance.`}
             </p>
             <p className="mt-2">
-              {`A Grand Session may be rescheduled by the Mentor, with Mentorick's involvement, where genuinely necessary. Mentorick will make reasonable efforts to notify registered attendees of the new date. Attendees may choose to attend the rescheduled date or request a full refund; Mentorick is not obligated to provide any compensation, credit, or remedy beyond this choice, and shall not be liable for any loss or inconvenience arising from a Grand Session being rescheduled.`}
+              {`A Power Session may be rescheduled by the Mentor, with Mentorick's involvement, where genuinely necessary. Mentorick will make reasonable efforts to notify registered attendees of the new date. Attendees may choose to attend the rescheduled date or request a full refund; Mentorick is not obligated to provide any compensation, credit, or remedy beyond this choice, and shall not be liable for any loss or inconvenience arising from a Power Session being rescheduled.`}
             </p>
           </div>
           <div>
             <h3 className="text-base font-semibold text-gray-900 mb-1">9.7 Verification of Attendance</h3>
             <p>
-              {`To resolve attendance questions fairly and without requiring manual review of every Session, Users must join all Sessions and Grand Sessions exclusively through the join link or in-app prompt provided by the Platform, which records the time each User accesses the call, together with any in-app confirmation of the call's start. Mentorick may rely on these records to determine attendance and timeliness for purposes of this Section 9. Mentorick is not obligated to investigate or resolve an attendance dispute where a User did not join using the Platform's provided link or tool.`}
+              {`To resolve attendance questions fairly and without requiring manual review of every Session, Users must join all Sessions and Power Sessions exclusively through the join link or in-app prompt provided by the Platform, which records the time each User accesses the call, together with any in-app confirmation of the call's start. Mentorick may rely on these records to determine attendance and timeliness for purposes of this Section 9. Mentorick is not obligated to investigate or resolve an attendance dispute where a User did not join using the Platform's provided link or tool.`}
             </p>
           </div>
           <div>
@@ -304,15 +304,15 @@ const Terms = () => (
             </p>
           </div>
           <div>
-            <h3 className="text-base font-semibold text-gray-900 mb-1">10.2 Grand Sessions</h3>
+            <h3 className="text-base font-semibold text-gray-900 mb-1">10.2 Power Sessions</h3>
             <p>
-              {`Grand Sessions are recorded, and recording access is provided to all Mentees who purchased access to that specific Grand Session, regardless of whether they attended live, subject to Section 9.6. Recording access does not constitute grounds for a refund.`}
+              {`Power Sessions are recorded, and recording access is provided to all Mentees who purchased access to that specific Power Session, regardless of whether they attended live, subject to Section 9.6. Recording access does not constitute grounds for a refund.`}
             </p>
           </div>
           <div>
             <h3 className="text-base font-semibold text-gray-900 mb-1">10.3 Marketing Use</h3>
             <p>
-              {`By participating in a Session or Grand Session, Mentors and Mentees acknowledge and agree that Mentorick may use excerpts, clips, or full recordings of Sessions and Grand Sessions, along with related content and Session metadata, for Mentorick's own marketing, promotional, research, and development purposes, including on social media and in advertising. Before any Session is booked, both Mentors and Mentees will be asked to affirmatively confirm this consent via a checkbox on the booking or onboarding flow, separate from acceptance of these Terms. Mentors additionally confirm this consent in the Mentor Agreement. Users may contact Mentorick at `}
+              {`By participating in a Session or Power Session, Mentors and Mentees acknowledge and agree that Mentorick may use excerpts, clips, or full recordings of Sessions and Power Sessions, along with related content and Session metadata, for Mentorick's own marketing, promotional, research, and development purposes, including on social media and in advertising. Before any Session is booked, both Mentors and Mentees will be asked to affirmatively confirm this consent via a checkbox on the booking or onboarding flow, separate from acceptance of these Terms. Mentors additionally confirm this consent in the Mentor Agreement. Users may contact Mentorick at `}
               <a href="mailto:contact@mentorick.com" className="text-primary-600 hover:text-primary-700 hover:underline font-medium">contact@mentorick.com</a>
               {` to discuss removal of specific previously-published marketing content, which Mentorick will consider in good faith but is not obligated to grant.`}
             </p>
@@ -331,7 +331,7 @@ const Terms = () => (
             <li>{`Provide false, misleading, or deceptive information on your profile, in bookings, or in any communication on the Platform.`}</li>
             <li>{`Harass, threaten, defame, or abuse another User.`}</li>
             <li>{`Attempt to circumvent the Platform's booking or payment systems, including arranging off-platform payment for services first connected through Mentorick.`}</li>
-            <li>{`Record, distribute, or publicly share a Session or Grand Session in a manner that violates another User's privacy or applicable law, beyond what is expressly permitted under Section 10.`}</li>
+            <li>{`Record, distribute, or publicly share a Session or Power Session in a manner that violates another User's privacy or applicable law, beyond what is expressly permitted under Section 10.`}</li>
             <li>{`Upload or transmit any unlawful, obscene, infringing, or harmful content, including malware.`}</li>
             <li>{`Use bots, scrapers, or other automated means to access or extract data from the Platform.`}</li>
           </ul>
@@ -348,7 +348,7 @@ const Terms = () => (
         </h2>
         <div className="space-y-4 text-gray-700 leading-relaxed">
           <p>
-            {`Mentorick is a neutral venue connecting Mentors and Mentees. Mentorick does not select, review, endorse, verify, or take responsibility for the content, accuracy, or quality of any advice, opinion, coaching, or information given by a Mentor during any Session or Grand Session, regardless of subject matter. Any reliance you place on such advice is strictly at your own risk. Mentorick is not liable for any decision made, or action taken or not taken, by any User in reliance on anything said or shared during a Session or Grand Session.`}
+            {`Mentorick is a neutral venue connecting Mentors and Mentees. Mentorick does not select, review, endorse, verify, or take responsibility for the content, accuracy, or quality of any advice, opinion, coaching, or information given by a Mentor during any Session or Power Session, regardless of subject matter. Any reliance you place on such advice is strictly at your own risk. Mentorick is not liable for any decision made, or action taken or not taken, by any User in reliance on anything said or shared during a Session or Power Session.`}
           </p>
         </div>
       </section>
@@ -363,7 +363,7 @@ const Terms = () => (
             {`The Platform, its design, software, trademarks, and all Mentorick-created content are owned by Mentorick and protected by applicable intellectual property laws. You may not copy, modify, reverse-engineer, or create derivative works from the Platform without our prior written consent.`}
           </p>
           <p>
-            {`Users retain ownership of Content they submit (such as profile information or pre-session messages), but grant Mentorick a non-exclusive, worldwide, royalty-free, sublicensable license to use, store, reproduce, and display such Content as necessary to operate the Platform, and, together with the consent described in Section 10, to use Session and Grand Session recordings and related Content for marketing, promotional, and research and development purposes.`}
+            {`Users retain ownership of Content they submit (such as profile information or pre-session messages), but grant Mentorick a non-exclusive, worldwide, royalty-free, sublicensable license to use, store, reproduce, and display such Content as necessary to operate the Platform, and, together with the consent described in Section 10, to use Session and Power Session recordings and related Content for marketing, promotional, and research and development purposes.`}
           </p>
         </div>
       </section>
@@ -414,7 +414,7 @@ const Terms = () => (
         </h2>
         <div className="space-y-4 text-gray-700 leading-relaxed">
           <p>
-            {`You agree to indemnify, defend, and hold harmless Mentorick, its officers, members, employees, contractors, and agents from and against any claims, liabilities, damages, losses, and expenses, including reasonable attorneys' fees, arising out of or in any way connected with: (a) your access to or use of the Platform; (b) your participation in any Session or Grand Session; (c) any Content you submit or transmit; (d) your violation of these Terms or applicable law; or (e) your interactions or disputes with another User.`}
+            {`You agree to indemnify, defend, and hold harmless Mentorick, its officers, members, employees, contractors, and agents from and against any claims, liabilities, damages, losses, and expenses, including reasonable attorneys' fees, arising out of or in any way connected with: (a) your access to or use of the Platform; (b) your participation in any Session or Power Session; (c) any Content you submit or transmit; (d) your violation of these Terms or applicable law; or (e) your interactions or disputes with another User.`}
           </p>
         </div>
       </section>
@@ -436,7 +436,7 @@ const Terms = () => (
           <div>
             <h3 className="text-base font-semibold text-gray-900 mb-1">18.2 Binding Arbitration</h3>
             <p>
-              {`If a dispute is not resolved informally within 90 days of the Dispute Notice, any dispute, claim, or controversy arising out of or relating to these Terms, the Platform, or any Session or Grand Session shall be resolved exclusively by final and binding arbitration administered by the American Arbitration Association (“AAA”) under its Consumer Arbitration Rules, conducted by a single arbitrator. The arbitration shall take place in New Mexico, USA, unless the parties agree otherwise, and may be conducted by video conference where permitted by AAA rules. Judgment on the arbitration award may be entered in any court of competent jurisdiction.`}
+              {`If a dispute is not resolved informally within 90 days of the Dispute Notice, any dispute, claim, or controversy arising out of or relating to these Terms, the Platform, or any Session or Power Session shall be resolved exclusively by final and binding arbitration administered by the American Arbitration Association (“AAA”) under its Consumer Arbitration Rules, conducted by a single arbitrator. The arbitration shall take place in New Mexico, USA, unless the parties agree otherwise, and may be conducted by video conference where permitted by AAA rules. Judgment on the arbitration award may be entered in any court of competent jurisdiction.`}
             </p>
           </div>
           <div>

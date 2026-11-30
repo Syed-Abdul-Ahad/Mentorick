@@ -547,7 +547,7 @@ const PaymentRow = ({ item, role }) => {
 
             {item.parentMegaSession && (
               <span className="text-[10px] font-semibold uppercase tracking-wide text-violet-600">
-                Mega
+                Power
               </span>
             )}
           </div>

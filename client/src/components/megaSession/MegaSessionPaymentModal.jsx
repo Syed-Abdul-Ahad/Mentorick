@@ -33,7 +33,7 @@ const MegaSessionPaymentModal = ({
         <div className="p-6">
           <div className="mb-6 pr-8">
             <p className="text-[10px] font-semibold uppercase tracking-wider text-violet-500 mb-1">
-              Exclusive Mega Session
+              Exclusive Power Session
             </p>
             <h2 id="mega-session-payment-title" className="text-xl font-bold text-gray-900">
               {session.title}
