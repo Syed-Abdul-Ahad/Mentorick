@@ -4,13 +4,30 @@ import Button from '../../components/shared/Button';
 // import FormInput from '../../components/shared/FormInput';
 import { useSelector } from 'react-redux';
 import { FaLinkedin, FaTwitter, FaInstagram } from 'react-icons/fa';
-import { HiOutlineBriefcase, HiOutlineClock, HiOutlineUsers, HiOutlineHeart, HiOutlineChatBubbleBottomCenterText } from 'react-icons/hi2';
+import { HiOutlineBriefcase, HiOutlineClock, HiOutlineUsers, HiOutlineHeart, HiOutlineChatBubbleBottomCenterText, HiOutlineBuildingLibrary, HiOutlinePhone } from 'react-icons/hi2';
 import { CiGlobe } from "react-icons/ci";
 import toast from 'react-hot-toast';
 import Toast from '../../components/shared/Toast';
-import { bookingService } from '../../api';
+import { bookingService, paymentService } from '../../api';
 import Seo from '../../components/seo/Seo';
 import MainLayout from '../../components/layout/MainLayout';
+import { normalizeIban, validateIban } from '../../utils/iban';
+
+const formatSupportWhatsAppDisplay = (raw) => {
+  const digits = String(raw || '923196943953').replace(/\D/g, '');
+  if (digits.startsWith('92') && digits.length >= 12) {
+    return `+${digits.slice(0, 2)} ${digits.slice(2, 5)} ${digits.slice(5)}`;
+  }
+  return digits ? `+${digits}` : '+92 319 6943953';
+};
+
+const initialBankDetails = {
+  accountTitle: '',
+  bankName: '',
+  accountNumber: '',
+  iban: '',
+  branch: '',
+};
 
 const initialState = {
   fullName: '',
@@ -24,7 +41,11 @@ const initialState = {
   funFact: '',
   headshot: '',
   socialLinks: { linkedin: '', twitter: '', instagram: '' },
+  bankDetails: { ...initialBankDetails },
+  whatsappNumber: '',
 };
+
+const RequiredMark = () => <span className="text-red-500 ml-0.5" aria-hidden="true">*</span>;
 
 const currencyOptions = [
   { code: 'USD', symbol: '$', name: 'US Dollar' },
@@ -76,6 +97,7 @@ const MentorProfileForm = () => {
   const [loading, setLoading] = useState(false);
   const [imagePreview, setImagePreview] = useState(null);
   const [selectedLanguages, setSelectedLanguages] = useState([]);
+  const [supportWhatsApp, setSupportWhatsApp] = useState('923196943953');
   const fileInputRef = useRef();
   const { user } = useSelector(state => state.auth);
 
@@ -93,7 +115,18 @@ const MentorProfileForm = () => {
       }
     };
 
+    const fetchSupportContact = async () => {
+      try {
+        const response = await paymentService.getBankDetails();
+        const number = response?.bankDetails?.whatsappSupportNumber;
+        if (number) setSupportWhatsApp(String(number).replace(/\D/g, ''));
+      } catch {
+        // keep fallback used elsewhere in the app
+      }
+    };
+
     fetchDurationOptions();
+    fetchSupportContact();
   }, []);
 
   useEffect(() => {
@@ -116,7 +149,16 @@ const MentorProfileForm = () => {
             ...initialState, 
             ...profileData, 
             topics: profileData.topics?.length ? profileData.topics : [''],
-            sessionDurations: formattedSessionDurations
+            sessionDurations: formattedSessionDurations,
+            socialLinks: {
+              ...initialState.socialLinks,
+              ...(profileData.socialLinks || {}),
+            },
+            bankDetails: {
+              ...initialBankDetails,
+              ...(profileData.bankDetails || {}),
+            },
+            whatsappNumber: profileData.whatsappNumber || '',
           });
           setImagePreview(profileData.headshot);
           setSelectedLanguages(profileData.languages || []);
@@ -134,9 +176,60 @@ const MentorProfileForm = () => {
     const { name, value } = e.target;
     if (name.startsWith('socialLinks.')) {
       setForm(f => ({ ...f, socialLinks: { ...f.socialLinks, [name.split('.')[1]]: value } }));
+    } else if (name.startsWith('bankDetails.')) {
+      setForm(f => ({ ...f, bankDetails: { ...f.bankDetails, [name.split('.')[1]]: value } }));
     } else {
       setForm(f => ({ ...f, [name]: value }));
     }
+  };
+
+  const hasProfilePicture = () => {
+    if (form.headshot instanceof File) return true;
+    if (typeof form.headshot === 'string' && form.headshot.trim()) return true;
+    if (imagePreview && typeof imagePreview === 'string' && imagePreview.trim()) return true;
+    return false;
+  };
+
+  const validateMandatoryFields = () => {
+    if (!hasProfilePicture()) {
+      return 'Profile Picture is mandatory';
+    }
+
+    if (!form.sessionDurations.length) {
+      return 'Session Details is mandatory';
+    }
+
+    for (const session of form.sessionDurations) {
+      const price = Number(session.price);
+      if (!Number.isFinite(price) || price <= 0) {
+        return `Session price for ${session.duration} is mandatory`;
+      }
+      if (!session.currency) {
+        return `Session currency for ${session.duration} is mandatory`;
+      }
+    }
+
+    const bank = form.bankDetails || {};
+    if (!String(bank.accountTitle || '').trim()) {
+      return 'Account Title is mandatory';
+    }
+    if (!String(bank.bankName || '').trim()) {
+      return 'Bank Name is mandatory';
+    }
+    if (!String(bank.accountNumber || '').trim()) {
+      return 'Account Number is mandatory';
+    }
+    const ibanCheck = validateIban(bank.iban);
+    if (!ibanCheck.valid) {
+      return ibanCheck.reason || 'Invalid IBAN number';
+    }
+
+    const whatsappDigits = String(form.whatsappNumber || '').replace(/\D/g, '');
+    if (!whatsappDigits || whatsappDigits.length < 10 || whatsappDigits.length > 15) {
+      return 'WhatsApp Number is mandatory';
+    }
+
+    return null;
   };
 
   const handleTopicChange = (idx, value) => {
@@ -212,6 +305,12 @@ const handleSessionPrice = (duration, field, value) => {
       toast.error('About section must be 120 words or less');
       return;
     }
+
+    const mandatoryError = validateMandatoryFields();
+    if (mandatoryError) {
+      toast.error(mandatoryError);
+      return;
+    }
     
     const loadingToast = toast.loading('Saving profile...');
     
@@ -223,11 +322,19 @@ const handleSessionPrice = (duration, field, value) => {
           v.forEach(val => fd.append(k, val));
         } else if (k === 'sessionDurations') {
           fd.append('sessionDurations', JSON.stringify(v));
+        } else if (k === 'bankDetails') {
+          const bankPayload = {
+            ...(v || initialBankDetails),
+            iban: normalizeIban(v?.iban),
+          };
+          fd.append('bankDetails', JSON.stringify(bankPayload));
         } else if (k === 'socialLinks') {
           Object.entries(v).forEach(([sk, sv]) => fd.append(`socialLinks[${sk}]`, sv));
         } else if (k === 'headshot' && v instanceof File) {
           fd.append('headshot', v);
-        } else {
+        } else if (k === 'headshot' && typeof v === 'string' && v) {
+          fd.append('headshot', v);
+        } else if (k !== 'headshot') {
           fd.append(k, v);
         }
       });
@@ -238,7 +345,8 @@ const handleSessionPrice = (duration, field, value) => {
       });
       toast.success('Profile saved successfully!', { id: loadingToast });
     } catch (e) {
-      toast.error('Could not save profile. Please try again.', { id: loadingToast });
+      const apiMessage = e.response?.data?.message || e.message;
+      toast.error(apiMessage || 'Could not save profile. Please try again.', { id: loadingToast });
     } finally {
       setLoading(false);
     }
@@ -262,6 +370,10 @@ const handleSessionPrice = (duration, field, value) => {
           <div className="flex gap-8 items-start">
             {/* Profile Picture */}
             <div className="flex flex-col items-center">
+              <p className="text-sm font-medium text-gray-700 mb-2">
+                Profile Picture
+                <RequiredMark />
+              </p>
               <div className="relative w-40 h-40 rounded-full overflow-hidden bg-gray-100 mb-4">
                 {imagePreview ? (
                   <img
@@ -403,8 +515,14 @@ const handleSessionPrice = (duration, field, value) => {
               <div className="bg-white rounded-xl shadow-sm p-6">
                 <div className="flex items-center gap-2 mb-4">
                   <HiOutlineClock className="w-5 h-5 text-primary-500" />
-                  <h3 className="text-lg font-semibold text-gray-900">Session Details</h3>
+                  <h3 className="text-lg font-semibold text-gray-900">
+                    Session Details
+                    <RequiredMark />
+                  </h3>
                 </div>
+                <p className="text-xs text-gray-500 mb-3">
+                  Select at least one duration and set a price for each selected option.
+                </p>
                 <div className="space-y-3">
                   {sessionOptions.map(option => {
                     const isSelected = form.sessionDurations.some(s => s.duration === option.duration);
@@ -440,7 +558,8 @@ const handleSessionPrice = (duration, field, value) => {
                               value={session.price || ''}
                               onChange={(e) => handleSessionPrice(option.duration, 'price', e.target.value)}
                               className="border border-gray-300 rounded px-3 py-1 w-24 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-                              required
+                              min="0.01"
+                              step="0.01"
                             />
                           </div>
                         )}
@@ -543,6 +662,158 @@ const handleSessionPrice = (duration, field, value) => {
                   placeholder="Something human or unique that gives your profile personality."
                 />
               </div>
+            </div>
+          </div>
+
+          {/* Bank Account Details — full width so it doesn’t leave a dead column */}
+          <div className="bg-white rounded-xl shadow-sm p-6">
+            <div className="flex items-center gap-2 mb-2">
+              <HiOutlineBuildingLibrary className="w-5 h-5 text-primary-500" />
+              <h3 className="text-lg font-semibold text-gray-900">
+                Bank Account Details
+                <RequiredMark />
+              </h3>
+            </div>
+            <p className="text-xs text-gray-500 mb-4">
+              Used for offline mentor payouts. Not shown on your public profile.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Account Title
+                  <RequiredMark />
+                </label>
+                <input
+                  type="text"
+                  name="bankDetails.accountTitle"
+                  value={form.bankDetails?.accountTitle || ''}
+                  onChange={handleChange}
+                  className="w-full px-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                  placeholder="Name on the bank account"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Bank Name
+                  <RequiredMark />
+                </label>
+                <input
+                  type="text"
+                  name="bankDetails.bankName"
+                  value={form.bankDetails?.bankName || ''}
+                  onChange={handleChange}
+                  className="w-full px-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                  placeholder="e.g. HBL, Meezan, Chase"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Account Number
+                  <RequiredMark />
+                </label>
+                <input
+                  type="text"
+                  name="bankDetails.accountNumber"
+                  value={form.bankDetails?.accountNumber || ''}
+                  onChange={handleChange}
+                  className="w-full px-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                  placeholder="Bank account number"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Branch
+                </label>
+                <input
+                  type="text"
+                  name="bankDetails.branch"
+                  value={form.bankDetails?.branch || ''}
+                  onChange={handleChange}
+                  className="w-full px-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                  placeholder="Branch name or code (optional)"
+                />
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  IBAN
+                  <RequiredMark />
+                </label>
+                <input
+                  type="text"
+                  name="bankDetails.iban"
+                  value={form.bankDetails?.iban || ''}
+                  onChange={handleChange}
+                  onBlur={(e) => {
+                    const normalized = normalizeIban(e.target.value);
+                    if (normalized !== e.target.value) {
+                      setForm((f) => ({
+                        ...f,
+                        bankDetails: { ...f.bankDetails, iban: normalized },
+                      }));
+                    }
+                  }}
+                  className="w-full px-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                  placeholder="e.g. PK36SCBL0000001123456702"
+                  autoComplete="off"
+                  spellCheck={false}
+                />
+                <p className="mt-1.5 text-xs text-gray-500">
+                  Enter a valid IBAN (spaces are fine).
+                </p>
+              </div>
+            </div>
+            <div className="mt-5 rounded-lg border border-amber-100 bg-amber-50 px-4 py-3 text-sm text-amber-900 leading-relaxed">
+              <p className="font-medium mb-1">Important</p>
+              <p>
+                If you need to change or edit your bank account number/details, you must inform
+                Mentorick at least <span className="font-semibold">30 days in advance</span> via{' '}
+                <a
+                  href="mailto:contact@mentorick.com"
+                  className="font-medium text-primary-700 hover:underline"
+                >
+                  contact@mentorick.com
+                </a>
+                {' '}or WhatsApp{' '}
+                <a
+                  href={`https://wa.me/${supportWhatsApp}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-primary-700 hover:underline"
+                >
+                  {formatSupportWhatsAppDisplay(supportWhatsApp)}
+                </a>
+                .
+              </p>
+            </div>
+          </div>
+
+          {/* Private WhatsApp for Mentorick support */}
+          <div className="bg-white rounded-xl shadow-sm p-6">
+            <div className="flex items-center gap-2 mb-2">
+              <HiOutlinePhone className="w-5 h-5 text-primary-500" />
+              <h3 className="text-lg font-semibold text-gray-900">
+                WhatsApp Number
+                <RequiredMark />
+              </h3>
+            </div>
+            <p className="text-xs text-gray-500 mb-4">
+              Private contact for Mentorick support (payment screenshots and payout follow-ups).
+              Not shown on your public profile.
+            </p>
+            <div className="max-w-md">
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Personal WhatsApp
+                <RequiredMark />
+              </label>
+              <input
+                type="tel"
+                name="whatsappNumber"
+                value={form.whatsappNumber || ''}
+                onChange={handleChange}
+                className="w-full px-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                placeholder="e.g. +92 300 1234567"
+                autoComplete="tel"
+              />
             </div>
           </div>
 

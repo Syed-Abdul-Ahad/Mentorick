@@ -99,7 +99,10 @@ Browser (Vite SPA)
 - JWT via `generateAuthToken()` → `{ id, email, role }`
 
 ### MentorProfile
-- Pricing: `sessionDurations[{ duration, priceUSD, pricePKR }]`
+- Pricing: `sessionDurations[{ duration, priceUSD, pricePKR }]` (required on save; ≥1 duration)
+- `headshot` required on save (mentor profile)
+- `bankDetails` `{ accountTitle, bankName, accountNumber, iban, branch }` for offline payouts — **private** (stripped from public list/detail APIs; available on `GET /mentor/my-profile`)
+- `whatsappNumber` — mentor’s private WhatsApp for support/payment SS (not public); required on profile save
 - `timezone` (default `Asia/Karachi`)
 - Nested `availability` (weekly / specificDates / unavailability)
 - `averageRating`, `reviewCount`

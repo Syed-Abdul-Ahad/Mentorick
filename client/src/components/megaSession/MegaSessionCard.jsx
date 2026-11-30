@@ -43,7 +43,7 @@ const MegaSessionCard = ({ session, mentorProfile, children }) => {
     >
       <div className="flex items-center justify-between px-5 py-2.5 bg-gradient-to-r from-violet-700 via-violet-600 to-indigo-600">
         <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/95">
-          Mega Session
+          Power Session
         </span>
         <span className="flex items-center gap-1 text-[10px] font-semibold text-violet-100">
           <HiOutlineSparkles className="w-3.5 h-3.5" />

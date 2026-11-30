@@ -1,4 +1,5 @@
 const MentorProfile = require('../models/MentorProfile');
+const { normalizeIban, validateIban } = require('../utils/iban');
 const User = require('../models/User');
 
 const {
@@ -85,7 +86,9 @@ exports.createOrUpdateMentorProfile = async (req, res, next) => {
     // Process session durations with real-time currency conversion
     let processedSessionDurations = [];
     if (data.sessionDurations) {
-      const sessionData = JSON.parse(data.sessionDurations);
+      const sessionData = typeof data.sessionDurations === 'string'
+        ? JSON.parse(data.sessionDurations)
+        : data.sessionDurations;
       
       // Convert each session duration to both USD and PKR
       for (const session of sessionData) {
@@ -103,6 +106,57 @@ exports.createOrUpdateMentorProfile = async (req, res, next) => {
           pricePKR: convertedPrices.pkr
         });
       }
+    }
+
+    if (!processedSessionDurations.length) {
+      return res.status(400).json({ message: 'Session Details is mandatory' });
+    }
+
+    let bankDetails = data.bankDetails;
+    if (typeof bankDetails === 'string') {
+      try {
+        bankDetails = JSON.parse(bankDetails);
+      } catch {
+        bankDetails = {};
+      }
+    }
+    bankDetails = bankDetails && typeof bankDetails === 'object' ? bankDetails : {};
+    const ibanCheck = validateIban(bankDetails.iban);
+    if (!ibanCheck.valid) {
+      return res.status(400).json({ message: ibanCheck.reason || 'Invalid IBAN number' });
+    }
+
+    const normalizedBank = {
+      accountTitle: String(bankDetails.accountTitle || '').trim(),
+      bankName: String(bankDetails.bankName || '').trim(),
+      accountNumber: String(bankDetails.accountNumber || '').trim(),
+      iban: ibanCheck.normalized || normalizeIban(bankDetails.iban),
+      branch: String(bankDetails.branch || '').trim(),
+    };
+
+    if (!normalizedBank.accountTitle) {
+      return res.status(400).json({ message: 'Account Title is mandatory' });
+    }
+    if (!normalizedBank.bankName) {
+      return res.status(400).json({ message: 'Bank Name is mandatory' });
+    }
+    if (!normalizedBank.accountNumber) {
+      return res.status(400).json({ message: 'Account Number is mandatory' });
+    }
+
+    const whatsappNumber = String(data.whatsappNumber || '').trim();
+    const whatsappDigits = whatsappNumber.replace(/\D/g, '');
+    if (!whatsappDigits || whatsappDigits.length < 10 || whatsappDigits.length > 15) {
+      return res.status(400).json({ message: 'WhatsApp Number is mandatory' });
+    }
+
+    // Keep existing headshot when no new upload / URL provided
+    const existingProfile = await MentorProfile.findOne({ user: userId }).select('headshot');
+    if (!headshotUrl && existingProfile?.headshot) {
+      headshotUrl = existingProfile.headshot;
+    }
+    if (!headshotUrl) {
+      return res.status(400).json({ message: 'Profile Picture is mandatory' });
     }
 
     // Safely destructure only allowed fields - EXPLICITLY EXCLUDE availability
@@ -132,7 +186,9 @@ exports.createOrUpdateMentorProfile = async (req, res, next) => {
       donationInfo,
       funFact,
       socialLinks,
-      timezone
+      timezone,
+      bankDetails: normalizedBank,
+      whatsappNumber,
       // availability is NEVER included here - managed by dedicated endpoints
     };
     
@@ -147,12 +203,20 @@ exports.createOrUpdateMentorProfile = async (req, res, next) => {
   }
 };
 
+const toPublicMentorProfile = (profile) => {
+  if (!profile) return profile;
+  const obj = profile.toObject ? profile.toObject() : { ...profile };
+  delete obj.bankDetails;
+  delete obj.whatsappNumber;
+  return obj;
+};
+
 // Get mentor profile by ID (public)
 exports.getMentorProfileById = async (req, res, next) => {
   try {
     const profile = await MentorProfile.findOne({ user: req.params.id }).populate('user', 'role');
     if (!profile) return res.status(404).json({ success: false, message: 'Mentor profile not found' });
-    res.json({ success: true, data: profile });
+    res.json({ success: true, data: toPublicMentorProfile(profile) });
   } catch (err) {
     next(err);
   }
@@ -182,6 +246,7 @@ exports.getAllMentorProfiles = async (req, res, next) => {
       : { createdAt: -1 };
 
     const profiles = await MentorProfile.find(filter)
+      .select('-bankDetails -whatsappNumber')
       .populate('user', 'role')
       .sort(sort);
 

@@ -38,7 +38,7 @@ const Sidebar = ({ isMobileMenuOpen, setIsMobileMenuOpen }) => {
     const baseNavigation = [
       { name: 'Home', href: '/', icon: AiOutlineHome },
       { name: 'Mentors', href: '/mentors', icon: AiOutlineTeam },
-      { name: 'Mega Sessions', href: '/mega-sessions', icon: AiOutlineUsergroupAdd },
+      { name: 'Power Sessions', href: '/mega-sessions', icon: AiOutlineUsergroupAdd },
     ];
 
     const withProfile = [
@@ -49,7 +49,7 @@ const Sidebar = ({ isMobileMenuOpen, setIsMobileMenuOpen }) => {
     if (user?.role === 'admin') {
       return [
         ...baseNavigation,
-        { name: 'Admin: Mega Sessions', href: '/admin/mega-sessions', icon: AiOutlineTool },
+        { name: 'Admin: Power Sessions', href: '/admin/mega-sessions', icon: AiOutlineTool },
         { name: 'Admin: Featured Mentors', href: '/admin/featured-mentors', icon: AiOutlineStar },
         { name: 'Dashboard', href: '/dashboard', icon: AiOutlineBarChart },
       ];

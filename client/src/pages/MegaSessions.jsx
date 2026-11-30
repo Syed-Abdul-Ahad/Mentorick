@@ -67,7 +67,7 @@ const MegaSessionsHeroBanner = () => (
       </div>
       <div className="min-w-0 flex-1">
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white drop-shadow-sm">
-          Mega Sessions
+          Power Sessions
         </h1>
         <p className="mt-1.5 text-sm sm:text-[15px] text-violet-50 max-w-xl leading-relaxed">
           Join group mentorship sessions with industry experts and connect with fellow learners.
@@ -95,7 +95,7 @@ const MegaSessions = () => {
         const response = await megaSessionService.getMegaSessions({ upcoming: true });
         setMegaSessions(response.megaSessions || []);
       } catch (error) {
-        toast.error('Failed to fetch mega sessions');
+        toast.error('Failed to fetch power sessions');
         console.error(error);
       } finally {
         setLoading(false);
@@ -112,7 +112,7 @@ const MegaSessions = () => {
     }
 
     if (user.role === 'admin') {
-      toast.error('Admins cannot join mega sessions');
+      toast.error('Admins cannot join power sessions');
       return;
     }
 
@@ -169,8 +169,8 @@ const MegaSessions = () => {
   return (
     <MainLayout>
       <Seo
-        title="Mega Sessions | Mentorick"
-        description="Browse and join group mega mentorship sessions on Mentorick."
+        title="Power Sessions | Mentorick"
+        description="Browse and join group power mentorship sessions on Mentorick."
         canonical="/mega-sessions"
         noindex
       />
@@ -182,7 +182,7 @@ const MegaSessions = () => {
         {loading ? (
           <div className="text-center py-12">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-            <p className="mt-4 text-gray-600">Loading mega sessions...</p>
+            <p className="mt-4 text-gray-600">Loading power sessions...</p>
           </div>
         ) : megaSessions.length === 0 ? (
           <div className="text-center py-12">
@@ -191,7 +191,7 @@ const MegaSessions = () => {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
               </svg>
             </div>
-            <h3 className="text-lg font-medium text-gray-900 mb-2">No Mega Sessions Available</h3>
+            <h3 className="text-lg font-medium text-gray-900 mb-2">No Power Sessions Available</h3>
             <p className="text-gray-600">Check back later for upcoming group mentorship sessions.</p>
           </div>
         ) : (
