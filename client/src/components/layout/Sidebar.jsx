@@ -16,6 +16,8 @@ import {
   AiOutlineTool,
   AiOutlineLogout,
   AiOutlineStar,
+  AiOutlineWallet,
+  AiOutlineDollarCircle,
 } from 'react-icons/ai';
 
 const Sidebar = ({ isMobileMenuOpen, setIsMobileMenuOpen }) => {
@@ -51,6 +53,7 @@ const Sidebar = ({ isMobileMenuOpen, setIsMobileMenuOpen }) => {
         ...baseNavigation,
         { name: 'Admin: Power Sessions', href: '/admin/mega-sessions', icon: AiOutlineTool },
         { name: 'Admin: Featured Mentors', href: '/admin/featured-mentors', icon: AiOutlineStar },
+        { name: 'Manage Mentors & Payouts', href: '/admin/mentor-payouts', icon: AiOutlineWallet },
         { name: 'Dashboard', href: '/dashboard', icon: AiOutlineBarChart },
       ];
     } else if (user?.role === 'mentor') {
@@ -58,6 +61,7 @@ const Sidebar = ({ isMobileMenuOpen, setIsMobileMenuOpen }) => {
         ...withProfile,
         { name: 'Availability Settings', href: '/sessions', icon: AiOutlineSetting },
         { name: 'My Bookings', href: '/my-bookings', icon: AiOutlineCalendar },
+        { name: 'My Payouts', href: '/payouts', icon: AiOutlineDollarCircle },
         { name: 'Dashboard', href: '/dashboard', icon: AiOutlineBarChart },
       ];
     } else {

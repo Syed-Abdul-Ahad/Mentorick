@@ -17,6 +17,8 @@ import MyBookings from "./pages/MyBookings";
 import MegaSessions from "./pages/MegaSessions";
 import AdminMegaSessions from "./pages/admin/AdminMegaSessions";
 import AdminFeaturedMentors from "./pages/admin/AdminFeaturedMentors";
+import AdminMentorPayouts from "./pages/admin/AdminMentorPayouts";
+import MentorPayouts from "./pages/MentorPayouts";
 import BookingPaymentPage from "./pages/BookingPaymentPage";
 import NotFound from "./pages/NotFound";
 import MentorProfileForm from "./pages/profile/MentorProfileForm";
@@ -180,6 +182,18 @@ function AuthenticatedApp() {
           path="/admin/featured-mentors"
           element={
             isAuthenticated && user?.role === 'admin' ? <AdminFeaturedMentors /> : <Navigate to="/login" />
+          }
+        />
+        <Route
+          path="/admin/mentor-payouts"
+          element={
+            isAuthenticated && user?.role === 'admin' ? <AdminMentorPayouts /> : <Navigate to="/login" />
+          }
+        />
+        <Route
+          path="/payouts"
+          element={
+            isAuthenticated && user?.role === 'mentor' ? <MentorPayouts /> : <Navigate to="/login" />
           }
         />
 

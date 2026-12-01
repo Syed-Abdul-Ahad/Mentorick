@@ -15,6 +15,7 @@ export {
   paymentService,
   megaSessionService,
   reviewService,
+  payoutService,
 } from './services';
 
 // Export everything for convenience

@@ -16,6 +16,7 @@ const availabilityRoutes = require('./routes/mentorAvailability.routes');
 const bookingRoutes = require('./routes/bookingRoutes');
 const megaSessionRoutes = require('./routes/megaSessionRoutes');
 const paymentRoutes = require('./routes/paymentRoutes');
+const mentorPayoutRoutes = require('./routes/mentorPayoutRoutes');
 const reviewRoutes = require('./routes/reviewRoutes');
 const googleRoutes = require('./routes/googleRoutes');
 const seoRoutes = require('./routes/seoRoutes');
@@ -94,6 +95,7 @@ app.use('/api/mentor/availability', availabilityRoutes);
 app.use('/api/booking', bookingRoutes);
 app.use('/api/mega-sessions', megaSessionRoutes);
 app.use('/api/payments', paymentRoutes);
+app.use('/api/payouts', mentorPayoutRoutes);
 app.use('/api/reviews', reviewRoutes);
 app.use('/auth', googleRoutes);
 

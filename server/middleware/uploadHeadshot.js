@@ -52,4 +52,8 @@ function paymentProofUpload() {
   return [upload.single('proof'), uploadToCloudinary('payment-proofs')];
 }
 
-module.exports = { headshotUpload, paymentProofUpload };
+function payoutProofUpload() {
+  return [upload.single('proof'), uploadToCloudinary('mentor-payouts')];
+}
+
+module.exports = { headshotUpload, paymentProofUpload, payoutProofUpload };

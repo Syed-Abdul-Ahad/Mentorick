@@ -16,7 +16,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
           <div>
             <div className="flex items-center space-x-2 mb-4">
-              <BrandLogo className="h-12 w-auto object-contain" />
+              <BrandLogo variant="default" className="h-12 w-auto object-contain" />
             </div>
             <p className="text-gray-400 text-sm">
               World-class wisdom, Accessibly yours. Connecting ambitious

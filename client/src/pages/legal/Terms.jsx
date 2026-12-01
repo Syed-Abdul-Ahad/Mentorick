@@ -7,7 +7,7 @@ const SECTIONS = [
   { id: 4, title: 'Nature of the Platform' },
   { id: 5, title: 'Accounts' },
   { id: 6, title: 'Sessions and Power Sessions' },
-  { id: 7, title: 'Booking, Payment, and Escrow' },
+  { id: 7, title: 'Booking and Payment' },
   { id: 8, title: 'Fees and Payouts' },
   { id: 9, title: 'Cancellation, No-Show, and Rescheduling Policy' },
   { id: 10, title: 'Recordings, Publicity, and Marketing' },
@@ -28,8 +28,8 @@ const SECTIONS = [
 
 const Terms = () => (
   <LegalPageLayout
-    title="Mentorick Terms & Conditions"
-    description="Last updated: 18 July 2026 — Mentorick LLC"
+    title="Mentorick LLC — Terms & Conditions"
+    description="Terms governing your access to and use of the Mentorick Platform."
     canonical="/terms"
   >
     <div className="bg-primary-50/30 border border-primary-100/50 rounded-xl p-6 mb-8 not-prose">
@@ -37,7 +37,7 @@ const Terms = () => (
         Table of Contents
       </h2>
       <nav aria-label="Table of contents">
-        <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2 text-sm">
+        <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-2 text-sm">
           {SECTIONS.map((section) => (
             <li key={section.id}>
               <a
@@ -63,7 +63,7 @@ const Terms = () => (
         </h2>
         <div className="space-y-4 text-gray-700 leading-relaxed">
           <p>
-            {`These Terms & Conditions (the “Terms” or “Agreement”) form a binding legal agreement between you (“you,” “User”) and Mentorick LLC, a New Mexico limited liability company (“Mentorick,” “we,” “us,” “our”), governing your access to and use of the Mentorick website, mobile applications, and related services (collectively, the “Platform”).`}
+            {`These Terms & Conditions (the “Terms” or “Agreement”) form a binding legal agreement between you (“you,” “User”) and Mentorick LLC (“Mentorick,” “we,” “us,” “our”), governing your access to and use of the Mentorick website, mobile applications, and related services (collectively, the “Platform”).`}
           </p>
           <p>
             {`By creating an account, booking a Session, or otherwise using the Platform, you confirm that you have read, understood, and agree to be bound by these Terms, our Privacy Policy, and, if applicable, the Mentorick Mentor Agreement. If you do not agree, you must not access or use the Platform.`}
@@ -81,25 +81,28 @@ const Terms = () => (
         </h2>
         <div className="space-y-4 text-gray-700 leading-relaxed">
           <p>
-            <strong className="text-gray-950">{`“Mentor”`}</strong>{` means an individual invited by Mentorick to offer paid one-on-one Sessions and/or Power Sessions on the Platform.`}
+            <strong className="text-gray-950">{`“Mentor”`}</strong>
+            {` means an individual invited by Mentorick to offer paid one-on-one Sessions and/or Power Sessions on the Platform.`}
           </p>
           <p>
-            <strong className="text-gray-950">{`“Mentee”`}</strong>{` means a User who books and pays for a Session with a Mentor.`}
+            <strong className="text-gray-950">{`“Mentee”`}</strong>
+            {` means a User who books and pays for a Session with a Mentor.`}
           </p>
           <p>
-            <strong className="text-gray-950">{`“Session”`}</strong>{` means a one-on-one, live, video-based mentorship meeting booked by a Mentee with a Mentor for a fixed duration (20, 40, or 60 minutes) at an agreed time, conducted via a Third-Party Platform.`}
+            <strong className="text-gray-950">{`“Session”`}</strong>
+            {` means a one-on-one, live, video-based mentorship meeting booked by a Mentee with a Mentor for a fixed duration (15, 30, or 60 minutes) at an agreed time, conducted via a Third-Party Platform.`}
           </p>
           <p>
-            <strong className="text-gray-950">{`“Power Session”`}</strong>{` means a one-to-many, live webinar-style session hosted by a single Mentor or multiple Mentors at a time and attended by multiple Mentees.`}
+            <strong className="text-gray-950">{`“Power Session”`}</strong>
+            {` means a one-to-many, live webinar-style session hosted by a single Mentor or multiple Mentors at a time and attended by multiple Mentees.`}
           </p>
           <p>
-            <strong className="text-gray-950">{`“Third-Party Platform”`}</strong>{` means external video-conferencing tools (currently Zoom and/or Google Meet) used to conduct Sessions and Power Sessions. Mentorick does not host video calls natively at this moment.`}
+            <strong className="text-gray-950">{`“Third-Party Platform”`}</strong>
+            {` means external video-conferencing tools (currently Zoom and/or Google Meet) used to conduct Sessions and Power Sessions. Mentorick does not host video calls natively at this moment.`}
           </p>
           <p>
-            <strong className="text-gray-950">{`“Escrow Account”`}</strong>{` means the account used to hold Mentee payments after booking and prior to release to the Mentor in accordance with Section 9.`}
-          </p>
-          <p>
-            <strong className="text-gray-950">{`“Content”`}</strong>{` means any information, message, attachment, video, audio, recording, or other material submitted, transmitted, or generated by a User on or through the Platform.`}
+            <strong className="text-gray-950">{`“Content”`}</strong>
+            {` means any information, message, attachment, video, audio, recording, or other material submitted, transmitted, or generated by a User on or through the Platform.`}
           </p>
         </div>
       </section>
@@ -145,12 +148,31 @@ const Terms = () => (
           <span className="text-primary-600 font-mono">5.</span>
           <span>Accounts</span>
         </h2>
-        <div className="space-y-4 text-gray-700 leading-relaxed">
+        <div className="space-y-6 text-gray-700 leading-relaxed">
           <p>
             {`You agree to provide accurate, current, and complete information when registering and to keep it up to date. You are solely responsible for maintaining the confidentiality of your login credentials and for all activity under your account. You must notify Mentorick immediately at `}
-            <a href="mailto:contact@mentorick.com" className="text-primary-600 hover:text-primary-700 hover:underline font-medium">contact@mentorick.com</a>
+            <a
+              href="mailto:contact@mentorick.com"
+              className="text-primary-600 hover:text-primary-700 hover:underline font-medium"
+            >
+              contact@mentorick.com
+            </a>
             {` of any unauthorized use of your account. Mentorick is not liable for any loss arising from your failure to safeguard your credentials.`}
           </p>
+          <div>
+            <h3 className="text-base font-semibold text-gray-900 mb-1">
+              5.1 Google Sign-In / Google Authentication
+            </h3>
+            <p>
+              {`If you choose to register or sign in using Google Sign-In / Google Authentication, you authorize Google to share with Mentorick the account profile information presented for your approval, which may include your name, email address, profile picture, and a Google account identifier or other basic profile details made available through the permissions requested. The exact information received depends on the permissions you approve. Mentorick uses this information to authenticate you, create or access your Mentorick account, populate or update relevant account profile fields, and help secure your account. Mentorick does not receive your Google account password through Google Sign-In.`}
+            </p>
+          </div>
+          <div>
+            <h3 className="text-base font-semibold text-gray-900 mb-1">5.2 Google Calendar Integration</h3>
+            <p>
+              {`Both Mentors and Mentees may choose to connect Google Calendar to use Platform scheduling features. If you connect your calendar, you authorize Mentorick to access the calendar information and perform the calendar actions described in the permissions presented to you. Depending on the permissions granted and the features used, this may include creating, viewing, updating, and deleting calendar events relating to bookings, rescheduling, and cancellations. Calendar information may include event titles, descriptions, dates, times, time zones, attendee details, event links, and calendar identifiers, to the extent made available by the permissions you grant. You may manage or revoke access through your Google Account settings. The handling of Google user data is further described in our Privacy Policy.`}
+            </p>
+          </div>
         </div>
       </section>
 
@@ -163,7 +185,7 @@ const Terms = () => (
           <div>
             <h3 className="text-base font-semibold text-gray-900 mb-1">6.1 One-on-One Sessions</h3>
             <p>
-              {`Mentors list their own availability, pricing, and session lengths (20, 40, or 60 minutes). Mentees book a specific time slot and pay the listed price at the time of booking. Sessions are conducted via Zoom or Google Meet, at the Mentor's discretion, using connection details provided through the Platform.`}
+              {`Mentors list their own availability, pricing, and session lengths (15, 30, or 60 minutes). Mentees book a specific time slot and pay the listed price at the time of booking. Sessions are conducted via Zoom or Google Meet, at the Mentor's discretion, using connection details provided through the Platform.`}
             </p>
           </div>
           <div>
@@ -193,11 +215,11 @@ const Terms = () => (
       <section id="section-7" className="scroll-mt-12 border-b border-gray-300 pb-8">
         <h2 className="text-xl font-bold text-gray-950 mb-4 flex items-start gap-3">
           <span className="text-primary-600 font-mono">7.</span>
-          <span>Booking, Payment, and Escrow</span>
+          <span>Booking and Payment</span>
         </h2>
         <div className="space-y-4 text-gray-700 leading-relaxed">
           <p>
-            {`Mentees pay the full listed price for a Session or Power Session at the time of booking. Payments are held in an Escrow Account until the applicable release conditions in Section 9 are met. Mentorick is not a bank and does not offer interest, guaranteed custody, or deposit insurance on any funds held in escrow. Escrow is used solely to facilitate secure, fair transactions between Mentees and Mentors pending completion of a Session.`}
+            {`Mentees pay the full listed price for a Session or Power Session at the time of booking by direct bank transfer to the bank account designated by Mentorick on the Platform or in the payment instructions provided to the Mentee. A booking is confirmed once Mentorick has verified receipt of the required payment. Payments are received into Mentorick's platform bank account; they are not held in escrow. Following payment verification and subject to the applicable cancellation, refund, and payout terms, Mentorick will manually transfer the applicable Mentor payout to the Mentor's designated bank account. The timing and amount of a Mentor's payout are governed by the separate Mentorick Mentor Agreement. Mentorick may request reasonable payment evidence or transaction details to identify and reconcile a transfer. Do not provide online banking passwords, PINs, or one-time authentication codes.`}
           </p>
           <p>
             {`Mentorick does not currently support pay-per-call top-ups or subscription memberships. Pricing for each listing is set solely by the Mentor; Mentorick does not control, endorse, or guarantee the fairness of any Mentor's pricing.`}
@@ -278,11 +300,16 @@ const Terms = () => (
             </p>
           </div>
           <div>
-            <h3 className="text-base font-semibold text-gray-900 mb-1">9.8 Payment Disputes and Chargebacks</h3>
+            <h3 className="text-base font-semibold text-gray-900 mb-1">9.8 Payment Disputes and Transfer Issues</h3>
             <p>
-              {`If you have a concern about a charge, you agree to first contact Mentorick at `}
-              <a href="mailto:contact@mentorick.com" className="text-primary-600 hover:text-primary-700 hover:underline font-medium">contact@mentorick.com</a>
-              {` before filing a dispute or chargeback with your bank, card issuer, or payment provider. Filing a chargeback without first attempting resolution through Mentorick may be treated as a breach of these Terms and may result in suspension of your account, without prejudice to Mentorick's other rights and remedies.`}
+              {`If you have a concern about a payment, bank transfer, payment verification, or refund, you agree to first contact Mentorick at `}
+              <a
+                href="mailto:contact@mentorick.com"
+                className="text-primary-600 hover:text-primary-700 hover:underline font-medium"
+              >
+                contact@mentorick.com
+              </a>
+              {` and provide the relevant transaction details so that we can review the issue and attempt to resolve it. You should provide accurate information to your bank or financial institution if you separately raise a transfer inquiry or dispute. Nothing in this Section limits any rights you may have under applicable law.`}
             </p>
           </div>
         </div>
@@ -313,7 +340,12 @@ const Terms = () => (
             <h3 className="text-base font-semibold text-gray-900 mb-1">10.3 Marketing Use</h3>
             <p>
               {`By participating in a Session or Power Session, Mentors and Mentees acknowledge and agree that Mentorick may use excerpts, clips, or full recordings of Sessions and Power Sessions, along with related content and Session metadata, for Mentorick's own marketing, promotional, research, and development purposes, including on social media and in advertising. Before any Session is booked, both Mentors and Mentees will be asked to affirmatively confirm this consent via a checkbox on the booking or onboarding flow, separate from acceptance of these Terms. Mentors additionally confirm this consent in the Mentor Agreement. Users may contact Mentorick at `}
-              <a href="mailto:contact@mentorick.com" className="text-primary-600 hover:text-primary-700 hover:underline font-medium">contact@mentorick.com</a>
+              <a
+                href="mailto:contact@mentorick.com"
+                className="text-primary-600 hover:text-primary-700 hover:underline font-medium"
+              >
+                contact@mentorick.com
+              </a>
               {` to discuss removal of specific previously-published marketing content, which Mentorick will consider in good faith but is not obligated to grant.`}
             </p>
           </div>
@@ -326,7 +358,7 @@ const Terms = () => (
           <span>User Conduct</span>
         </h2>
         <div className="space-y-4 text-gray-700 leading-relaxed">
-          <p>{`You agree not to:`}</p>
+          <p>{`You agree NOT to:`}</p>
           <ul className="list-disc pl-5 space-y-2 text-gray-700 my-4">
             <li>{`Provide false, misleading, or deceptive information on your profile, in bookings, or in any communication on the Platform.`}</li>
             <li>{`Harass, threaten, defame, or abuse another User.`}</li>
@@ -387,7 +419,7 @@ const Terms = () => (
         </h2>
         <div className="space-y-4 text-gray-700 leading-relaxed">
           <p className="text-sm font-semibold tracking-wide text-gray-600 bg-gray-50 border border-gray-200 p-4 rounded-lg leading-relaxed">
-            {`THE PLATFORM AND ALL SERVICES ARE PROVIDED “AS IS” AND “AS AVAILABLE,” WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING WITHOUT LIMITATION WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, OR THAT THE PLATFORM WILL BE UNINTERRUPTED, SECURE, OR ERROR-FREE. MENTORICK DOES NOT WARRANT THE AVAILABILITY, CONDUCT, QUALIFICATIONS, OR RELIABILITY OF ANY MENTOR OR MENTEE, NOR THE OUTCOME OF ANY SESSION OR GRAND SESSION. MENTORICK IS NOT RESPONSIBLE FOR THE FUNCTIONALITY, AVAILABILITY, OR SECURITY OF ANY THIRD-PARTY PLATFORM (INCLUDING ZOOM AND GOOGLE MEET) USED TO CONDUCT SESSIONS.`}
+            {`THE PLATFORM AND ALL SERVICES ARE PROVIDED “AS IS” AND “AS AVAILABLE,” WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING WITHOUT LIMITATION WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, OR THAT THE PLATFORM WILL BE UNINTERRUPTED, SECURE, OR ERROR-FREE. MENTORICK DOES NOT WARRANT THE AVAILABILITY, CONDUCT, QUALIFICATIONS, OR RELIABILITY OF ANY MENTOR OR MENTEE, NOR THE OUTCOME OF ANY SESSION OR Power Session. MENTORICK IS NOT RESPONSIBLE FOR THE FUNCTIONALITY, AVAILABILITY, OR SECURITY OF ANY THIRD-PARTY PLATFORM (INCLUDING ZOOM AND GOOGLE MEET) USED TO CONDUCT SESSIONS.`}
           </p>
         </div>
       </section>
@@ -399,7 +431,7 @@ const Terms = () => (
         </h2>
         <div className="space-y-4 text-gray-700 leading-relaxed">
           <p className="text-sm font-semibold tracking-wide text-gray-600 bg-gray-50 border border-gray-200 p-4 rounded-lg leading-relaxed">
-            {`TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, MENTORICK, ITS OFFICERS, MEMBERS, EMPLOYEES, CONTRACTORS, AND AGENTS SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, PUNITIVE, OR EXEMPLARY DAMAGES, INCLUDING LOST PROFITS, LOST DATA, OR LOSS OF GOODWILL, ARISING OUT OF OR RELATING TO YOUR USE OF THE PLATFORM, ANY SESSION OR GRAND SESSION, OR THESE TERMS, REGARDLESS OF THE THEORY OF LIABILITY, EVEN IF MENTORICK HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.`}
+            {`TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, MENTORICK, ITS OFFICERS, MEMBERS, EMPLOYEES, CONTRACTORS, AND AGENTS SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, PUNITIVE, OR EXEMPLARY DAMAGES, INCLUDING LOST PROFITS, LOST DATA, OR LOSS OF GOODWILL, ARISING OUT OF OR RELATING TO YOUR USE OF THE PLATFORM, ANY SESSION OR Power Session, OR THESE TERMS, REGARDLESS OF THE THEORY OF LIABILITY, EVEN IF MENTORICK HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.`}
           </p>
           <p className="text-sm font-semibold tracking-wide text-gray-600 bg-gray-50 border border-gray-200 p-4 rounded-lg leading-relaxed">
             {`IN NO EVENT SHALL MENTORICK'S TOTAL AGGREGATE LIABILITY TO YOU FOR ALL CLAIMS ARISING OUT OF OR RELATING TO THESE TERMS OR YOUR USE OF THE PLATFORM EXCEED THE GREATER OF (A) THE TOTAL FEES YOU PAID TO MENTORICK IN THE TWELVE (12) MONTHS PRECEDING THE EVENT GIVING RISE TO THE CLAIM, OR (B) ONE HUNDRED U.S. DOLLARS (US$100). SOME JURISDICTIONS DO NOT ALLOW THE EXCLUSION OR LIMITATION OF CERTAIN DAMAGES, SO SOME OF THE ABOVE LIMITATIONS MAY NOT APPLY TO YOU.`}
@@ -419,7 +451,10 @@ const Terms = () => (
         </div>
       </section>
 
-      <section id="section-18" className="scroll-mt-12 border-l-4 border-primary-500 bg-primary-50/20 rounded-r-xl p-6 my-8">
+      <section
+        id="section-18"
+        className="scroll-mt-12 border-l-4 border-primary-500 bg-primary-50/20 rounded-r-xl p-6 my-8"
+      >
         <h2 className="text-xl font-bold text-gray-950 mb-4 flex items-start gap-3">
           <span className="text-primary-600 font-mono">18.</span>
           <span>Dispute Resolution; Binding Arbitration; Class Action Waiver</span>
@@ -429,7 +464,12 @@ const Terms = () => (
             <h3 className="text-base font-semibold text-gray-900 mb-1">18.1 Informal Resolution</h3>
             <p>
               {`Before initiating arbitration, the party with a grievance must send written notice to the other party describing the dispute and the relief sought (a “Dispute Notice”). Notices to Mentorick must be sent to `}
-              <a href="mailto:contact@mentorick.com" className="text-primary-600 hover:text-primary-700 hover:underline font-medium">contact@mentorick.com</a>
+              <a
+                href="mailto:contact@mentorick.com"
+                className="text-primary-600 hover:text-primary-700 hover:underline font-medium"
+              >
+                contact@mentorick.com
+              </a>
               {` or 2105 VISTA OESTE NW E STE 3584 ALBUQUERQUE, NM 87120. The receiving party has forty-five (45) days to respond.`}
             </p>
           </div>
@@ -509,10 +549,15 @@ const Terms = () => (
         </h2>
         <div className="space-y-4 text-gray-700 leading-relaxed">
           <p className="font-semibold text-gray-950">Mentorick LLC</p>
-          <p>Registered Address: 2105 VISTA OESTE NW E STE 3584 ALBUQUERQUE, NM 87120</p>
+          <p>Address: 2105 VISTA OESTE NW E STE 3584 ALBUQUERQUE, NM 87120</p>
           <p>
             Support and Legal Notices:{' '}
-            <a href="mailto:contact@mentorick.com" className="text-primary-600 hover:text-primary-700 hover:underline font-medium">contact@mentorick.com</a>
+            <a
+              href="mailto:contact@mentorick.com"
+              className="text-primary-600 hover:text-primary-700 hover:underline font-medium"
+            >
+              contact@mentorick.com
+            </a>
           </p>
         </div>
       </section>

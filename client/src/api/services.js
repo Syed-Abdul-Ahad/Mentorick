@@ -524,6 +524,57 @@ class ReviewService extends ApiService {
   }
 }
 
+class PayoutService extends ApiService {
+  constructor() {
+    super('/payouts');
+  }
+
+  async listMentors(params = {}) {
+    try {
+      const response = await apiClient.get('/payouts/admin/mentors', { params });
+      return response.data;
+    } catch (error) {
+      throw this.handleError(error);
+    }
+  }
+
+  async getMentorDetail(mentorId, params = {}) {
+    try {
+      const response = await apiClient.get(`/payouts/admin/mentors/${mentorId}`, { params });
+      return response.data;
+    } catch (error) {
+      throw this.handleError(error);
+    }
+  }
+
+  async createPayout(mentorId, { amount, currency, periodKey, note, paidAt, proofFile }) {
+    try {
+      const fd = new FormData();
+      fd.append('amount', String(amount));
+      fd.append('currency', currency);
+      fd.append('periodKey', periodKey);
+      if (note) fd.append('note', note);
+      if (paidAt) fd.append('paidAt', paidAt);
+      fd.append('proof', proofFile);
+      const response = await apiClient.post(`/payouts/admin/mentors/${mentorId}`, fd, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
+      return response.data;
+    } catch (error) {
+      throw this.handleError(error);
+    }
+  }
+
+  async getMyPayouts() {
+    try {
+      const response = await apiClient.get('/payouts/me');
+      return response.data;
+    } catch (error) {
+      throw this.handleError(error);
+    }
+  }
+}
+
 // Export service instances
 export const authService = new AuthService();
 export const userService = new UserService();
@@ -534,3 +585,4 @@ export const bookingService = new BookingService();
 export const paymentService = new PaymentService();
 export const megaSessionService = new MegaSessionService();
 export const reviewService = new ReviewService();
+export const payoutService = new PayoutService();

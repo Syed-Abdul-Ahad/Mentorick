@@ -26,7 +26,7 @@ const MainLayout = ({ children, hideMobileHeader = false }) => {
         {!hideMobileHeader && (
           <div className="lg:hidden sticky top-0 z-20 bg-white border-b border-gray-100">
             <div className="flex items-center justify-between h-14 px-4">
-              <BrandLogo className="h-8 w-auto object-contain" />
+              <BrandLogo variant="green" className="h-11 w-auto object-contain" />
               <button
                 type="button"
                 onClick={toggleMobileMenu}

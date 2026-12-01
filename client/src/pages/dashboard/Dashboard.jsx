@@ -596,6 +596,7 @@ const Dashboard = () => {
                   {[
                     { label: 'Power sessions', desc: 'Create and manage group sessions', icon: HiOutlineSparkles, href: '/admin/mega-sessions' },
                     { label: 'Featured mentors', desc: 'Curate homepage featured list', icon: HiOutlineAcademicCap, href: '/admin/featured-mentors' },
+                    { label: 'Mentors & payouts', desc: 'Bank details and offline payout proofs', icon: HiOutlineAcademicCap, href: '/admin/mentor-payouts' },
                     { label: 'Browse mentors', desc: 'View all mentor profiles', icon: HiOutlineAcademicCap, href: '/mentors' },
                     { label: 'All bookings', desc: 'Review platform bookings', icon: HiOutlineCalendarDays, href: '/my-bookings' },
                   ].map((link) => {
