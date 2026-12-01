@@ -259,7 +259,9 @@ Price is frozen on the parent at create; there is no post-create price edit.
 **Role UX:**
 - Mentee: book, bank proof + WhatsApp, mega join, bookings, profile  
 - Mentor: availability (`/sessions`), mega approve, 70% earnings display  
-- Admin: `/admin/mega-sessions`, `/admin/featured-mentors`, dashboard verification queue (confirm/reject proofs)  
+- Admin: `/admin/mega-sessions`, `/admin/featured-mentors`, `/admin/mentor-payouts` (bank/WhatsApp + record offline payout proofs by month), dashboard verification queue (confirm/reject proofs)  
+- Mentor: `/payouts` read-only monthly payout history with transfer screenshots  
+
 
 ---
 
@@ -332,6 +334,7 @@ Treat these as landmines when changing money/auth/booking code:
 | Mega sessions | `megaSessionRoutes.js`, booking controller mega methods, `MegaSessions.jsx`, `AdminMegaSessions.jsx` |
 | Profiles / headshots | mentor/mentee profile controllers + Cloudinary middleware |
 | Featured mentors | `MentorProfile.isFeatured`, `setMentorFeatured`, `AdminFeaturedMentors.jsx`, Homepage/`Mentors` sliders |
+| Mentor payouts (offline) | `MentorPayout` model, `/api/payouts`, `AdminMentorPayouts.jsx`, `MentorPayouts.jsx`, Cloudinary `mentor-payouts` |
 | Reviews | `review.controller.js`, `reviewStatsService.js` |
 
 ---
