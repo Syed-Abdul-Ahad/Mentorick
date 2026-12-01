@@ -75,7 +75,7 @@ const Homepage = () => {
           <div className="flex items-center justify-between h-16">
             {/* Logo - left side */}
             <div className="flex items-center space-x-4">
-              <BrandLogo className="h-10 w-auto object-contain" />
+              <BrandLogo variant="green" className="h-11 w-auto object-contain" />
             </div>
 
             {/* Desktop Search Bar */}

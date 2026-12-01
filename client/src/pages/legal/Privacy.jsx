@@ -19,8 +19,8 @@ const SECTIONS = [
 
 const Privacy = () => (
   <LegalPageLayout
-    title="Mentorick Privacy Policy"
-    description="Effective Date: 18th July 2026 — Mentorick LLC"
+    title="Mentorick LLC — Privacy Policy"
+    description="How Mentorick LLC collects, uses, discloses, and protects personal information on the Platform."
     canonical="/privacy"
   >
     <div className="bg-primary-50/30 border border-primary-100/50 rounded-xl p-6 mb-8 not-prose">
@@ -71,7 +71,7 @@ const Privacy = () => (
               <li>{`Account information: name, email address, password, and phone number.`}</li>
               <li>{`Profile information: photo, headline, biography, areas of expertise, and social/LinkedIn links (Mentors).`}</li>
               <li>{`Booking information: selected Session or Power Session, scheduled time, and any pre-session message or attachment you submit to a Mentor.`}</li>
-              <li>{`Payment information: billing details processed via our payment processor and escrow provider; Mentorick does not directly store full payment card numbers.`}</li>
+              <li>{`Payment information: information needed to verify and reconcile direct bank transfers, which may include the payer's name, sending bank or financial institution, transaction reference, transfer date, amount, and payment confirmation or proof you choose to provide. Do not send us your online banking password, PIN, or one-time authentication code.`}</li>
               <li>{`Communications: any messages you send to Mentorick support.`}</li>
             </ul>
           </div>
@@ -92,9 +92,27 @@ const Privacy = () => (
           </div>
 
           <div>
-            <h3 className="text-base font-semibold text-gray-900 mb-2">2.4 Information from Third Parties</h3>
+            <h3 className="text-base font-semibold text-gray-900 mb-2">
+              2.4 Information from Third Parties — Google Authentication
+            </h3>
             <p>
-              {`If you register or sign in using a third-party account (e.g., Google Single Sign-On), we receive basic profile information (such as name, email, and profile photo) from that provider, subject to that provider's own privacy practices.`}
+              {`When you choose to register or sign in using Google Sign-In / Google Authentication, Google may provide Mentorick with the Google account profile information you authorize, which may include your name, email address, profile picture, and a Google account identifier or other basic profile details made available through the permissions requested. The exact information received depends on the Google authentication scopes and permissions presented to you and approved by you. We use this information to authenticate you, create or access your Mentorick account, populate or update relevant account profile fields, and help secure your account. We do not receive your Google account password through Google Sign-In.`}
+            </p>
+          </div>
+
+          <div>
+            <h3 className="text-base font-semibold text-gray-900 mb-2">2.5 Google Calendar Integration</h3>
+            <p>
+              {`When you choose to connect Google Calendar, both Mentors and Mentees may authorize Mentorick to access their Google Calendar for Platform scheduling features. Depending on the permissions you grant and the features you use, the information accessed may include calendar names or identifiers, event titles, descriptions, dates, start and end times, time zones, attendee names and email addresses, event links, and other event details made available by the approved Google Calendar permissions. Mentorick may create, view, update, and delete calendar events related to bookings, rescheduling, cancellations, and other scheduling activity on the Platform. The specific actions available depend on the permissions you approve and the features you use. You can manage or revoke access through your Google Account security settings. Revoking access may prevent calendar-dependent features from working.`}
+            </p>
+          </div>
+
+          <div>
+            <h3 className="text-base font-semibold text-gray-900 mb-2">
+              2.6 Information from Other Third Parties
+            </h3>
+            <p>
+              {`If you use another third-party sign-in or integration that Mentorick makes available, we may receive information that you authorize that provider to share with us. The information received depends on the provider, the integration, and the permissions you grant.`}
             </p>
           </div>
         </div>
@@ -107,7 +125,7 @@ const Privacy = () => (
         </h2>
         <div className="space-y-4 text-gray-700 leading-relaxed">
           <p>
-            {`Where applicable law requires a legal basis, we process personal information on the basis of: performance of a contract with you (to provide the Platform and process bookings/payments); your consent (for example, the marketing/recording consent described in Section 4); our legitimate interests (such as fraud prevention, platform security, and improving our services); and compliance with legal obligations.`}
+            {`Where applicable law requires a legal basis, we process personal information on the basis of: performance of a contract with you (to provide the Platform, manage bookings, verify payments, and administer Mentor payouts); your consent (for example, the marketing/recording consent described in Section 4 and permissions you grant when using Google authentication or connecting Google Calendar); our legitimate interests (such as fraud prevention, platform security, and improving our services); and compliance with legal obligations.`}
           </p>
         </div>
       </section>
@@ -119,11 +137,13 @@ const Privacy = () => (
         </h2>
         <div className="space-y-4 text-gray-700 leading-relaxed">
           <ul className="list-disc pl-5 space-y-2 text-gray-700">
-            <li>{`To create and manage accounts, process bookings, and facilitate payment through our escrow provider.`}</li>
-            <li>{`To communicate with you about bookings, cancellations, reschedules, and support requests.`}</li>
+            <li>{`To create and manage accounts, process bookings, verify direct bank transfers received by Mentorick, and administer manual payouts to Mentors.`}</li>
+            <li>{`To communicate with you about bookings, cancellations, reschedules, payment verification, payouts where relevant, and support requests.`}</li>
             <li>{`To detect and prevent fraud, abuse, and violations of our Terms.`}</li>
             <li>{`To provide recording access to Mentees who purchased it.`}</li>
             <li>{`To operate, maintain, and improve the Platform, and for internal research and development.`}</li>
+            <li>{`To authenticate your account through Google when you choose Google Sign-In / Google Authentication, including receiving the profile information you authorize, such as your name, email address, and profile picture.`}</li>
+            <li>{`When you authorize Google Calendar integration, to create, view, update, and delete calendar events relating to Platform bookings, scheduling, rescheduling, and cancellations for Mentors and Mentees.`}</li>
             <li>{`For marketing and promotional purposes, including using excerpts or full recordings of Sessions and Power Sessions, subject to the explicit checkbox consent obtained from Mentors and Mentees at booking/onboarding, as described in our Terms & Conditions.`}</li>
             <li>{`To comply with legal obligations and enforce our Terms.`}</li>
           </ul>
@@ -137,16 +157,20 @@ const Privacy = () => (
         </h2>
         <div className="space-y-6 text-gray-700 leading-relaxed">
           <div>
-            <h3 className="text-base font-semibold text-gray-900 mb-1">5.1 Service Providers</h3>
+            <h3 className="text-base font-semibold text-gray-900 mb-1">
+              5.1 Service Providers and Financial Institutions
+            </h3>
             <p>
-              {`We share information with third-party service providers who support our operations, including payment processing and escrow, hosting, analytics, and customer support tools. These providers are contractually restricted to using your information only to provide services to us.`}
+              {`We share information with third-party service providers and financial institutions that support our operations, including banks or financial institutions involved in receiving, verifying, reconciling, or transferring payments; hosting, analytics, and customer support tools. These recipients may process information only as necessary to provide their services, subject to applicable contractual, confidentiality, and legal obligations.`}
             </p>
           </div>
 
           <div>
-            <h3 className="text-base font-semibold text-gray-900 mb-1">5.2 Third-Party Platforms (Zoom / Google Meet)</h3>
+            <h3 className="text-base font-semibold text-gray-900 mb-1">
+              5.2 Google and Other Third-Party Platforms
+            </h3>
             <p>
-              {`Sessions and Power Sessions take place on Zoom and/or Google Meet. These providers process your information under their own privacy policies and terms, which we encourage you to review. Mentorick is not responsible for the privacy or security practices of these Third-Party Platforms.`}
+              {`If you use Google Sign-In or connect Google Calendar, Google processes information in accordance with Google's own terms and privacy policy. Sessions and Power Sessions take place on Zoom and/or Google Meet. These providers process your information under their own privacy policies and terms, which we encourage you to review. Mentorick is not responsible for the privacy or security practices of third-party platforms, although our use of data received through Google APIs remains subject to the disclosures in this Policy and applicable Google API policies.`}
             </p>
           </div>
 
@@ -167,7 +191,7 @@ const Privacy = () => (
           <div>
             <h3 className="text-base font-semibold text-gray-900 mb-1">5.5 Business Transfers</h3>
             <p>
-              {`In the event of a merger, acquisition, financing, or sale of assets, personal information may be transferred to the acquiring or surviving entity, subject to this Policy or a successor policy.`}
+              {`In the event of a merger, acquisition, financing, or sale of assets, personal information may be transferred to the acquiring or surviving entity, subject to this Policy or a successor policy and applicable law.`}
             </p>
           </div>
 
@@ -175,6 +199,13 @@ const Privacy = () => (
             <h3 className="text-base font-semibold text-gray-900 mb-1">5.6 No Sale of Personal Information</h3>
             <p>
               {`Mentorick does not sell your personal information to third parties for monetary consideration.`}
+            </p>
+          </div>
+
+          <div>
+            <h3 className="text-base font-semibold text-gray-900 mb-1">5.7 Google User Data — Limited Use</h3>
+            <p>
+              {`Mentorick's use of information received through Google APIs is limited to providing or improving the user-facing features of the Platform that you have chosen to use, such as Google authentication and calendar-based booking and scheduling. We do not sell Google user data or use it for advertising, including personalized or interest-based advertising. We do not use Google user data to develop, improve, or train generalized artificial intelligence or machine-learning models. We do not transfer Google user data except as necessary to provide or improve the authorized Platform features, with your consent where required, for security purposes, to comply with law, or in connection with a merger, acquisition, or sale of assets as permitted by applicable Google policies and law. Any access, use, or disclosure of Google user data will be limited to what is necessary for the disclosed features and permitted by applicable Google policies.`}
             </p>
           </div>
         </div>
@@ -187,7 +218,7 @@ const Privacy = () => (
         </h2>
         <div className="space-y-4 text-gray-700 leading-relaxed">
           <p>
-            {`We retain personal information for as long as necessary to operate the Platform, fulfill the purposes described in this Policy, resolve disputes, and comply with legal and tax obligations. Session and Power Session recordings used for the marketing purposes described in Section 4 may be retained longer where consent was given, subject to a User's right to request review under Section 9.`}
+            {`We retain personal information for as long as necessary to operate the Platform, fulfill the purposes described in this Policy, resolve disputes, maintain payment and payout records, and comply with legal and tax obligations. Google profile information and calendar-related data are retained only for as long as reasonably necessary to provide the relevant account, booking, and scheduling features, subject to applicable legal obligations. Where you disconnect Google Calendar or revoke Google access, we will stop accessing Google data through that authorization, although information already incorporated into booking records or otherwise required for legitimate operational, dispute-resolution, or legal purposes may be retained as permitted by law. Session and Power Session recordings used for the marketing purposes described in Section 4 may be retained longer where consent was given, subject to a User's right to request review under Section 9.`}
           </p>
         </div>
       </section>
@@ -200,7 +231,12 @@ const Privacy = () => (
         <div className="space-y-4 text-gray-700 leading-relaxed">
           <p>
             {`The Platform is intended for Mentees who are at least eighteen (18) years old, or at least thirteen (13) years old with the verified consent of a parent or legal guardian who agrees to these Terms on the minor's behalf, as described in our Terms & Conditions. Certain Power Sessions may be open to attendees under 18 with such parental consent. We do not knowingly collect personal information from children under 13. If we learn we have inadvertently collected such information, we will delete it promptly. Parents or guardians who believe their child has provided us information without consent should contact us at `}
-            <a href="mailto:contact@mentorick.com" className="text-primary-600 hover:text-primary-700 hover:underline font-medium">contact@mentorick.com</a>
+            <a
+              href="mailto:contact@mentorick.com"
+              className="text-primary-600 hover:text-primary-700 hover:underline font-medium"
+            >
+              contact@mentorick.com
+            </a>
             {`.`}
           </p>
         </div>
@@ -213,7 +249,7 @@ const Privacy = () => (
         </h2>
         <div className="space-y-4 text-gray-700 leading-relaxed">
           <p>
-            {`Mentorick LLC is a New Mexico, USA limited liability company, and our Mentors currently operate from Pakistan; Mentees may be located anywhere in the world. By using the Platform, you acknowledge that your personal information may be transferred to, stored, and processed in the United States, Pakistan, and other countries whose data protection laws may differ from those of your home jurisdiction. We take reasonable steps to protect personal information consistent with this Policy regardless of where it is processed.`}
+            {`Mentorick LLC is a New Mexico, USA limited liability company, and our Mentors and Mentees may be located anywhere in the world. By using the Platform, you acknowledge that your personal information may be transferred to, stored, and processed in the United States, Pakistan, and other countries whose data protection laws may differ from those of your home jurisdiction. We take reasonable steps to protect personal information consistent with this Policy regardless of where it is processed.`}
           </p>
         </div>
       </section>
@@ -228,7 +264,12 @@ const Privacy = () => (
             <h3 className="text-base font-semibold text-gray-900 mb-1">9.1 General</h3>
             <p>
               {`Depending on your location, you may have rights to access, correct, delete, or export your personal information, and to object to or restrict certain processing. To exercise these rights, contact us at `}
-              <a href="mailto:contact@mentorick.com" className="text-primary-600 hover:text-primary-700 hover:underline font-medium">contact@mentorick.com</a>
+              <a
+                href="mailto:contact@mentorick.com"
+                className="text-primary-600 hover:text-primary-700 hover:underline font-medium"
+              >
+                contact@mentorick.com
+              </a>
               {`. We may need to verify your identity before fulfilling a request.`}
             </p>
           </div>
@@ -248,10 +289,29 @@ const Privacy = () => (
           </div>
 
           <div>
-            <h3 className="text-base font-semibold text-gray-900 mb-1">9.4 Recording and Marketing Consent</h3>
+            <h3 className="text-base font-semibold text-gray-900 mb-1">9.4 Google Account and Calendar Access</h3>
+            <p>
+              {`You may manage or revoke Mentorick's access to your Google Account through your Google Account security settings. If you disconnect Google Calendar or revoke access, Mentorick will no longer be able to access your calendar through that authorization. You may also contact us at `}
+              <a
+                href="mailto:contact@mentorick.com"
+                className="text-primary-600 hover:text-primary-700 hover:underline font-medium"
+              >
+                contact@mentorick.com
+              </a>
+              {` to request access, correction, or deletion of personal information, subject to applicable legal and operational retention requirements.`}
+            </p>
+          </div>
+
+          <div>
+            <h3 className="text-base font-semibold text-gray-900 mb-1">9.5 Recording and Marketing Consent</h3>
             <p>
               {`If you consented to Mentorick's use of Session or Power Session recordings for marketing purposes, you may withdraw that consent for future Sessions at any time in your account settings, and may request that Mentorick review removal of specific previously-published content by contacting `}
-              <a href="mailto:contact@mentorick.com" className="text-primary-600 hover:text-primary-700 hover:underline font-medium">contact@mentorick.com</a>
+              <a
+                href="mailto:contact@mentorick.com"
+                className="text-primary-600 hover:text-primary-700 hover:underline font-medium"
+              >
+                contact@mentorick.com
+              </a>
               {`. Withdrawal of consent does not affect the lawfulness of use prior to withdrawal.`}
             </p>
           </div>
@@ -265,7 +325,7 @@ const Privacy = () => (
         </h2>
         <div className="space-y-4 text-gray-700 leading-relaxed">
           <p>
-            {`We use reasonable administrative, technical, and physical safeguards, including encryption in transit, to protect personal information. However, no method of transmission or storage is completely secure, and we cannot guarantee absolute security. Any transmission of information to us is at your own risk.`}
+            {`We use reasonable administrative, technical, and physical safeguards, including encryption in transit, to protect personal information. We take reasonable steps to protect Google user data against unauthorized access, use, or disclosure. However, no method of transmission or storage is completely secure, and we cannot guarantee absolute security. Any transmission of information to us is at your own risk.`}
           </p>
         </div>
       </section>
@@ -313,10 +373,15 @@ const Privacy = () => (
         </h2>
         <div className="space-y-4 text-gray-700 leading-relaxed">
           <p className="font-semibold text-gray-950">Mentorick LLC</p>
-          <p>Registered Address: 2105 VISTA OESTE NW E STE 3584 ALBUQUERQUE, NM 87120</p>
+          <p>Address: 2105 VISTA OESTE NW E STE 3584 ALBUQUERQUE, NM 87120</p>
           <p>
             Privacy inquiries:{' '}
-            <a href="mailto:contact@mentorick.com" className="text-primary-600 hover:text-primary-700 hover:underline font-medium">contact@mentorick.com</a>
+            <a
+              href="mailto:contact@mentorick.com"
+              className="text-primary-600 hover:text-primary-700 hover:underline font-medium"
+            >
+              contact@mentorick.com
+            </a>
           </p>
         </div>
       </section>

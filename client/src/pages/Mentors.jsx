@@ -236,21 +236,22 @@ const Mentors = () => {
       ) : (
         // Grid view layout (matches homepage exactly)
         <>
-          <div className="aspect-square relative">
+          {/* Fixed square frame so tall headshots cannot stretch the card */}
+          <div className="relative w-full aspect-square shrink-0 overflow-hidden bg-gray-100">
             <img
               src={mentor.image}
               alt={mentor.name}
               loading="lazy"
-              className="w-full h-full object-cover"
+              className="absolute inset-0 h-full w-full object-cover"
               onError={(e) => {
                 e.target.src = '/mentor-signup.jpg'; // Fallback image
               }}
             />
           </div>
           
-          <div className="p-3 sm:p-4 flex-1 flex flex-col">
+          <div className="p-3 sm:p-4 flex-1 flex flex-col min-h-0">
             <h3 className="font-semibold text-gray-900 mb-1 text-sm sm:text-base truncate">{mentor.name}</h3>
-            <p className="text-xs sm:text-sm text-gray-600 mb-2 sm:mb-3 min-h-[2.5rem] sm:min-h-[2.75rem] overflow-hidden" 
+            <p className="text-xs sm:text-sm text-gray-600 mb-2 sm:mb-3 h-10 sm:h-11 overflow-hidden" 
                style={{
                  display: '-webkit-box',
                  WebkitLineClamp: 2,
@@ -261,11 +262,11 @@ const Mentors = () => {
               {mentor.title}
             </p>
             
-            <div className="flex flex-wrap gap-1 mb-2 sm:mb-3 min-h-[1.5rem]">
-              {mentor.tags.map((tag, index) => (
+            <div className="flex flex-nowrap gap-1 mb-2 sm:mb-3 h-7 overflow-hidden">
+              {mentor.tags.slice(0, 2).map((tag, index) => (
                 <span
                   key={index}
-                  className="px-1.5 sm:px-2 py-0.5 sm:py-1 bg-gray-100 text-gray-700 text-xs rounded-full"
+                  className="px-1.5 sm:px-2 py-0.5 sm:py-1 bg-gray-100 text-gray-700 text-xs rounded-full truncate max-w-[48%]"
                 >
                   {tag}
                 </span>
@@ -273,8 +274,8 @@ const Mentors = () => {
             </div>
             
             <div className="flex items-center justify-between mb-2 sm:mb-3">
-              <span className="font-semibold text-gray-900 text-sm sm:text-base">{mentor.price}</span>
-              <div className="flex items-center">
+              <span className="font-semibold text-gray-900 text-sm sm:text-base truncate">{mentor.price}</span>
+              <div className="flex items-center shrink-0">
                 <span className="text-yellow-400">★</span>
                 <span className="text-xs sm:text-sm text-gray-600 ml-1">{parseFloat(mentor.rating).toFixed(1)}</span>
               </div>
@@ -311,7 +312,7 @@ const Mentors = () => {
         <header className="bg-white shadow-sm">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-center justify-between h-16">
-              <BrandLogo className="h-10 w-auto object-contain" />
+              <BrandLogo variant="green" className="h-11 w-auto object-contain" />
               <div className="flex items-center gap-3">
                 {!user && (
                   <Button onClick={() => navigate('/login')} variant="solid" size="sm">
