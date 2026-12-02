@@ -206,7 +206,19 @@ const BankTransferPaymentPanel = ({
         <input
           type="file"
           accept="image/*"
-          onChange={(e) => setFile(e.target.files?.[0] || null)}
+          onChange={async (e) => {
+            const picked = e.target.files?.[0] || null;
+            if (!picked) {
+              setFile(null);
+              return;
+            }
+            try {
+              const { compressProofImage } = await import('../../utils/compressImage');
+              setFile(await compressProofImage(picked));
+            } catch {
+              setFile(picked);
+            }
+          }}
           className="block w-full text-sm text-gray-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-primary-50 file:text-primary-700"
           disabled={expired || uploading}
         />

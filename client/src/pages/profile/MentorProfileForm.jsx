@@ -291,9 +291,15 @@ const handleSessionPrice = (duration, field, value) => {
     setForm(f => ({ ...f, languages: f.languages.filter(l => l !== language) }));
   };
 
-  const handleImage = e => {
+  const handleImage = async e => {
     const file = e.target.files[0];
-    if (file) {
+    if (!file) return;
+    try {
+      const { compressHeadshot } = await import('../../utils/compressImage');
+      const compressed = await compressHeadshot(file);
+      setForm(f => ({ ...f, headshot: compressed }));
+      setImagePreview(URL.createObjectURL(compressed));
+    } catch {
       setForm(f => ({ ...f, headshot: file }));
       setImagePreview(URL.createObjectURL(file));
     }

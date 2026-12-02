@@ -101,11 +101,18 @@ const MentorPayoutModal = ({ mentor: mentorSummary, isOpen, onClose, onPayoutSav
     return row?.mentorShare ?? null;
   }, [detail, form.currency]);
 
-  const handleProofChange = (e) => {
+  const handleProofChange = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    setProofFile(file);
-    setProofPreview(URL.createObjectURL(file));
+    try {
+      const { compressProofImage } = await import('../../utils/compressImage');
+      const compressed = await compressProofImage(file);
+      setProofFile(compressed);
+      setProofPreview(URL.createObjectURL(compressed));
+    } catch {
+      setProofFile(file);
+      setProofPreview(URL.createObjectURL(file));
+    }
   };
 
   const handleRecordPayout = async (e) => {

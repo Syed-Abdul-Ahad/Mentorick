@@ -6,13 +6,12 @@ import {
   HiOutlineClock,
 } from 'react-icons/hi2';
 import { formatDurationLabel } from '../../utils/durationDisplay';
+import { resolveMediaUrl } from '../../utils/siteUrl';
 
 const resolveImageUrl = (src) => {
   if (!src) return null;
-  if (src.startsWith('http')) return src;
   if (src.startsWith('/mega-session')) return src;
-  const base = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api').replace(/\/api$/, '');
-  return `${base}${src.startsWith('/') ? src : `/${src}`}`;
+  return resolveMediaUrl(src);
 };
 
 const getInitials = (firstName = '', lastName = '') => {

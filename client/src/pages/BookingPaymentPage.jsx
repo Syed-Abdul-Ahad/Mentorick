@@ -13,6 +13,7 @@ import {
 import Seo from '../components/seo/Seo';
 import { paymentService } from '../api';
 import { formatDurationLabel } from '../utils/durationDisplay';
+import { resolveMediaUrl } from '../utils/siteUrl';
 
 const formatCountdown = (dueAt) => {
   if (!dueAt) return null;
@@ -55,9 +56,8 @@ const formatSessionTime = (startTimeUTC, timezone) => {
 
 const resolveImageUrl = (src) => {
   if (!src) return null;
-  if (src.startsWith('http') || src.startsWith('data:')) return src;
-  const base = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api').replace(/\/api$/, '');
-  return `${base}${src.startsWith('/') ? src : `/${src}`}`;
+  if (src.startsWith('data:')) return src;
+  return resolveMediaUrl(src);
 };
 
 const Avatar = ({ src, name, size = 'md' }) => {
@@ -196,12 +196,6 @@ const BookingPaymentPage = () => {
       setUploadError('Payment window expired. Please book again.');
       return;
     }
-    // Soft warn — large files are more likely to hit network/Cloudinary delays
-    if (file.size > 3 * 1024 * 1024) {
-      setUploadError('Screenshot is over 3 MB. Please use a smaller image and try again.');
-      return;
-    }
-
     try {
       setUploading(true);
       setUploadError('');
@@ -434,9 +428,19 @@ const BookingPaymentPage = () => {
                     accept="image/*"
                     className="hidden"
                     disabled={expired || uploading}
-                    onChange={(e) => {
-                      setFile(e.target.files?.[0] || null);
+                    onChange={async (e) => {
+                      const picked = e.target.files?.[0] || null;
                       setUploadError('');
+                      if (!picked) {
+                        setFile(null);
+                        return;
+                      }
+                      try {
+                        const { compressProofImage } = await import('../utils/compressImage');
+                        setFile(await compressProofImage(picked));
+                      } catch {
+                        setFile(picked);
+                      }
                     }}
                   />
 

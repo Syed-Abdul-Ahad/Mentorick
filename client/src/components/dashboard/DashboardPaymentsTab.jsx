@@ -28,6 +28,7 @@ import {
   YAxis,
 } from 'recharts';
 import { bookingService } from '../../api';
+import { resolveMediaUrl } from '../../utils/siteUrl';
 
 const QUICK_STATUS_FILTERS = [
   { value: 'all', label: 'All' },
@@ -67,9 +68,8 @@ const formatReadableDate = (value) => {
 
 const resolveImageUrl = (src) => {
   if (!src) return null;
-  if (src.startsWith('http') || src.startsWith('data:')) return src;
-  const base = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api').replace(/\/api$/, '');
-  return `${base}${src.startsWith('/') ? src : `/${src}`}`;
+  if (src.startsWith('data:')) return src;
+  return resolveMediaUrl(src);
 };
 
 const getInitials = (name = '') => {

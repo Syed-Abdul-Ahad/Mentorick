@@ -22,10 +22,13 @@ function uploadToCloudinary(folder) {
 
     try {
       const result = await new Promise((resolve, reject) => {
+        // No eager/on-upload transforms — frontend already compresses.
+        // Serving the original URL + CSS resize avoids transformation credits.
         const uploadStream = cloudinary.uploader.upload_stream(
           {
             folder: `mentorick/${folder}`,
             public_id: `${req.user._id}_${Date.now()}`,
+            resource_type: 'image',
           },
           (error, uploadResult) => {
             if (error) reject(error);
